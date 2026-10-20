@@ -3,7 +3,7 @@
 Streamer.Init();
 
 var app = new AdwApplication("de.uriegel.gcommander");
-app.WithDiagnostics(true);
+app.WithDiagnostics(false);
 app.WithWebKit();
 app.WebsiteFromResource = true;
 app.WithSettings();
