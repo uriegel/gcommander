@@ -117,6 +117,7 @@ class DirectoryController : Controller
         watcher.Deleted += WatchDeleted;
         watcher.Changed += WatchChanged;
         watcher.Renamed += WatchRenamed;
+        watcher.Error += WatchError;
         watcher.NotifyFilter = NotifyFilters.CreationTime
                     | NotifyFilters.DirectoryName
                     | NotifyFilters.FileName
@@ -527,8 +528,6 @@ class DirectoryController : Controller
         }
     }
 
-
-
     void WatchCreated(object _, FileSystemEventArgs e)
     {
         Gtk.InvokeAsync(() =>
@@ -650,6 +649,9 @@ class DirectoryController : Controller
         });
     }
 
+    void WatchError(object _, ErrorEventArgs e)
+        => Console.Error.WriteLine($"-----------------------------------------------Watcher error: {e}");
+    
     readonly FileSystemWatcher watcher = new();
     MetaFileData? metaFileData;
     ExtendedRename? extendedRename;
