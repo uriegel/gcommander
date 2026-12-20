@@ -118,7 +118,8 @@ class Viewer : Stack
         || file?.EndsWith(".mkv", StringComparison.InvariantCultureIgnoreCase) == true
         || file?.EndsWith(".avi", StringComparison.InvariantCultureIgnoreCase) == true
         || file?.EndsWith(".3gp", StringComparison.InvariantCultureIgnoreCase) == true
-        || file?.EndsWith(".mov", StringComparison.InvariantCultureIgnoreCase) == true;
+        || file?.EndsWith(".mov", StringComparison.InvariantCultureIgnoreCase) == true
+        || file?.EndsWith(".webm", StringComparison.InvariantCultureIgnoreCase) == true;
 
     static bool IsPdf(string? file)
         => file?.EndsWith(".pdf", StringComparison.InvariantCultureIgnoreCase) == true;
