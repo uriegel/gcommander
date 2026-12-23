@@ -16,6 +16,10 @@ Categories=Utility;
 
 ### Crash
 ```
+journalctl --user -b | grep -i commander.desktop
+```
+
+```
 Okt 20 21:41:28 illmatic commander.desktop[45642]: Unhandled exception. System.AggregateException: One or more errors occurred. (Cannot access a disposed object.
 Okt 20 21:41:28 illmatic commander.desktop[45642]: Object name: 'Gtk4DotNet.SingleSelection'.) (Cannot access a disposed object.
 Okt 20 21:41:28 illmatic commander.desktop[45642]: Object name: 'Gtk4DotNet.SingleSelection'.)
