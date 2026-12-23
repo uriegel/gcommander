@@ -110,6 +110,7 @@ class Viewer : Stack
 
     static bool IsImage(string? file) 
         => file?.EndsWith(".jpg", StringComparison.InvariantCultureIgnoreCase) == true
+        || file?.EndsWith(".jpeg", StringComparison.InvariantCultureIgnoreCase) == true
         || file?.EndsWith(".png", StringComparison.InvariantCultureIgnoreCase) == true
         || file?.EndsWith(".heic", StringComparison.InvariantCultureIgnoreCase) == true;
 

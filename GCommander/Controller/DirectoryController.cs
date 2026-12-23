@@ -246,8 +246,7 @@ class DirectoryController : Controller
     public override int GetDirectoryCount() => model.GetItems<Item>().OfType<DirectoryItem>().Count();
     public override int GetFileCount() => model.GetItems<Item>().OfType<FileItem>().Count();
 
-    public override async Task Delete(int 
-    focusedPos)
+    public override async Task Delete(int focusedPos)
     {
         var selected = GetSelectedItems(focusedPos).OfType<SelectableItem>().ToArray();
         if (selected.Length == 0)
@@ -272,10 +271,32 @@ class DirectoryController : Controller
         if (res == "cancel")
             return;
 
-        foreach (var item in selected)
+        try
         {
-            using var file = new GFile(Context.CurrentPath.AppendPath(item.Name));
-            await file.TrashAsync();
+            foreach (var item in selected)
+            {
+                using var file = new GFile(Context.CurrentPath.AppendPath(item.Name));
+                await file.TrashAsync();
+            }
+        }
+        catch (GioException e) when (e.Code == Gtk4DotNet.ErrorHandling.ErrorCodes.IO.NotSupported)
+        {
+            dialog = new AdwAlertDialog("Löschen in Papierkorb nicht möglich", $"Möchtest du {text} endgültig löschen?");
+            dialog.SetResponses([
+                    new("ok", "_OK", Default: true, Appearance: AdwResponseAppearance.Suggested),
+                    new("cancel", "_Abbrechen", Cancel: true)
+                ]);
+            res = await dialog.PresentAsync(MainWindow.Instance);
+            if (res == "cancel")
+                return;
+            foreach (var item in selected)
+            {
+                var file = Context.CurrentPath.AppendPath(item.Name);
+                if (File.Exists(file))
+                    File.Delete(file);
+                else if (Directory.Exists(file))
+                    Directory.Delete(file, true);
+            }
         }
     }
 
