@@ -19,7 +19,12 @@ Categories=Utility;
 journalctl --user -b | grep -i commander.desktop
 ```
 
+Bei hin- und herschwenken wenn der Mediaplayer aktive war
+
 ```
+malloc(): unaligned tcache chunk detected
+```
+
 Okt 20 21:41:28 illmatic commander.desktop[45642]: Unhandled exception. System.AggregateException: One or more errors occurred. (Cannot access a disposed object.
 Okt 20 21:41:28 illmatic commander.desktop[45642]: Object name: 'Gtk4DotNet.SingleSelection'.) (Cannot access a disposed object.
 Okt 20 21:41:28 illmatic commander.desktop[45642]: Object name: 'Gtk4DotNet.SingleSelection'.)

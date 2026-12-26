@@ -11,42 +11,56 @@ class Viewer : Stack
 
         this["visible"].OnNotify += () =>
         {
-            if (Visible)
+            try
             {
-                if (IsImage(fileName))
-                    SetImage();
-                else if (IsVideo(fileName))
-                    SetVideo();
-                else if (IsPdf(fileName))
-                    SetPdf();
-                else if (IsTrack(fileName))
-                    SetTrack();
+                if (Visible)
+                {
+                    if (IsImage(fileName))
+                        SetImage();
+                    else if (IsVideo(fileName))
+                        SetVideo();
+                    else if (IsPdf(fileName))
+                        SetPdf();
+                    else if (IsTrack(fileName))
+                        SetTrack();
+                    else
+                        SetNothing();
+                }
                 else
                     SetNothing();
             }
-            else
-                SetNothing();
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Exception on Visible: {ex}");
+            }
         };
 
         MainContext.Instance.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(MainContext.PreviewMode))
+            try
             {
-                switch (MainContext.Instance.PreviewMode)
+                if (e.PropertyName == nameof(MainContext.PreviewMode))
                 {
-                    case PreviewMode.Picture:
-                        image.Visible = true;
-                        location.Visible = false;
-                        break;
-                    case PreviewMode.PictureLocation:
-                        image.Visible = true;
-                        location.Visible = true;
-                        break;
-                    case PreviewMode.Location:
-                        image.Visible = false;
-                        location.Visible = true;
-                        break;
+                    switch (MainContext.Instance.PreviewMode)
+                    {
+                        case PreviewMode.Picture:
+                            image.Visible = true;
+                            location.Visible = false;
+                            break;
+                        case PreviewMode.PictureLocation:
+                            image.Visible = true;
+                            location.Visible = true;
+                            break;
+                        case PreviewMode.Location:
+                            image.Visible = false;
+                            location.Visible = true;
+                            break;
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Exception on Preview: {ex}");
             }
         };
 
@@ -61,8 +75,15 @@ class Viewer : Stack
             Where(IsImage)
             .Subscribe(file =>
             {
-                fileName = file;
-                SetImage();
+                try
+                {
+                    fileName = file;
+                    SetImage();
+                }
+                catch (Exception e)
+                {
+                    Console.Error.WriteLine($"Exception on image: {e}");
+                }
             });
                 
 
@@ -70,32 +91,60 @@ class Viewer : Stack
             Where(IsVideo)
             .Subscribe(file =>
             {
-                fileName = file;
-                SetVideo();
+                try
+                {
+                    fileName = file;
+                    SetVideo();
+                }
+                catch (Exception e)
+                {
+                    Console.Error.WriteLine($"Exception on video: {e}");
+                }
             });
 
         trackObserver = observer.
             Where(IsTrack)
             .Subscribe(file =>
             {
-                fileName = file;
-                SetTrack();
+                try
+                {
+                    fileName = file;
+                    SetTrack();
+                }
+                catch (Exception e)
+                {
+                    Console.Error.WriteLine($"Exception on track: {e}");
+                }
             });
 
         pdfObserver = observer.
             Where(IsPdf)
             .Subscribe(file =>
             {
-                fileName = file;
-                SetPdf();
+                try
+                {
+                    fileName = file;
+                    SetPdf();
+                }
+                catch (Exception e)
+                {
+                    Console.Error.WriteLine($"Exception on pdf: {e}");
+                }
             });
 
         noObserver = observer.
             Where(IsNotViewable)
             .Subscribe(_ =>
             {
-                fileName = null;
-                SetNothing();
+                try
+                {
+                    fileName = null;
+                    SetNothing();
+                }
+                catch (Exception e)
+                {
+                    Console.Error.WriteLine($"Exception on not viewable: {e}");
+                }
             });
 
         OnFinalize(() =>

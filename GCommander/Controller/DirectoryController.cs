@@ -585,6 +585,7 @@ class DirectoryController : Controller
             Console.WriteLine("Deleted");
             store.Delete(e.Name ?? "");
             view.CountsChanged(GetDirectoryCount(), GetFileCount());
+            view.SelectionChanged(view.CurrentPos);
         });
     }
         
@@ -594,7 +595,6 @@ class DirectoryController : Controller
         {
             try
             {
-                Console.WriteLine("Changed");
                 var fileInfo = new FileInfo(Context.CurrentPath.AppendPath(e.Name));
                 var itemBase = store.GetValue(e.Name ?? "");
                 if (itemBase is FileItem item)
