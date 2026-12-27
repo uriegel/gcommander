@@ -22,6 +22,30 @@ journalctl --user -b | grep -i commander.desktop
 Bei hin- und herschwenken wenn der Mediaplayer aktive war
 
 ```
+Wenn Extended Rename aktiv war und man zum root Ordner navigiert mit Enter
+```
+Unhandled exception. System.AggregateException: One or more errors occurred. (Cannot access a disposed object.
+Dez 27 09:35:06 illmatic commander.desktop[26005]: Object name: 'Gtk4DotNet.SingleSelection'.) (Cannot access a disposed object.
+Dez 27 09:35:06 illmatic commander.desktop[26005]: Object name: 'Gtk4DotNet.SingleSelection'.)
+Dez 27 09:35:06 illmatic commander.desktop[26005]:  ---> System.ObjectDisposedException: Cannot access a disposed object.
+Dez 27 09:35:06 illmatic commander.desktop[26005]: Object name: 'Gtk4DotNet.SingleSelection'.
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Runtime.InteropServices.SafeHandle.DangerousAddRef(Boolean& success)
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Runtime.ExceptionServices.InternalCalls.<RhpSfiNext>g____PInvoke|1_0(StackFrameIterator* __pThis_native, UInt32* __uExCollideClauseIdx_native, Boolean* __fUnwoundReversePInvoke_native, Boolean* __fIsExceptionIntercepted_native)
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at Gtk4DotNet.ListModel.GetItems[T]()+MoveNext()
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Linq.Enumerable.OfTypeIterator`1.ToArray()
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at ExtendedRename.SelectionChanged() in /mnt/Home/Projekte/gcommander/GCommander/Controller/ExtendedRename.cs:line 71
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at DirectorySorter.<SortOrderChanged>g__OnChanged|8_0()
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__124_0(Object state)
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at Gtk4DotNet.Internals.GtkSynchronizationContext.Post(SendOrPostCallback d, Object state)
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Threading.Tasks.Task.ThrowAsync(Exception exception, SynchronizationContext targetContext)
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    --- End of inner exception stack trace ---
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__124_1(Object state)
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Threading.ThreadPoolWorkQueue.Dispatch()
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()
+Dez 27 09:35:06 illmatic commander.desktop[26005]:    at System.Threading.Thread.StartCallback()
+```
+
+
 malloc(): unaligned tcache chunk detected
 ```
 
