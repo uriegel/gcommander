@@ -27,7 +27,7 @@ class RemoteController : Controller
     }
 
     public override async Task<string?> GetActivationPath(int pos) => (string?)GetItemPath(pos);
-    public override async Task ChangePathAsync(string path, bool fromHistory = false)
+    public override async Task ChangePathAsync(string path, bool fromHistory = false, int currentPos = -1)
     {
         var folderToSelect = path.Length < Context.CurrentPath.Length ? Context.CurrentPath.SubstringAfterLast('/') : null;
         cancellation.Cancel();

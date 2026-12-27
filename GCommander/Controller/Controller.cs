@@ -23,7 +23,7 @@ abstract class Controller : IDisposable
     public abstract string GetItemPath(int pos);
     public virtual ExifData? GetExifData(int pos) => null;
     public abstract Task<string?> GetActivationPath(int pos);
-    public abstract Task ChangePathAsync(string path, bool fromHistory = false);
+    public abstract Task ChangePathAsync(string path, bool fromHistory = false, int selectedPos = -1);
     
     public virtual void SelectAll()
     {

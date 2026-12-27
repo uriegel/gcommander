@@ -75,7 +75,7 @@ class RemotesController : Controller
         sortModel.SetSorter(viewsorter);
     }
 
-    public override async Task ChangePathAsync(string path, bool fromHistory = false)
+    public override async Task ChangePathAsync(string path, bool fromHistory = false, int currentPos = -1)
     {
         view.OnItemsGet(true);
         var items = await Get();

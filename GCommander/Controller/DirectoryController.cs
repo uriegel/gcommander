@@ -14,7 +14,7 @@ class DirectoryController : Controller
             ? directoryController
             : new DirectoryController(id, current, view, context);
 
-    public override async Task ChangePathAsync(string path, bool fromHistory)
+    public override async Task ChangePathAsync(string path, bool fromHistory, int selectedPos = -1)
     {
         var folderToSelect = path.EndsWith("..") ? Context.CurrentPath.SubstringAfterLast('/') : null;
         cancellation.Cancel();
@@ -36,6 +36,8 @@ class DirectoryController : Controller
                 .Select((n, i) => new DirItemPos(Item: n, Pos: i))
                 .FirstOrDefault(n => n.Item.Name == folderToSelect)?.Pos
                 ?? 0
+            : selectedPos != -1
+            ? selectedPos
             : 0;
         SetSelection(pos);
 
@@ -391,7 +393,8 @@ class DirectoryController : Controller
         if (move)
             DeleteEmptyDirectories.Delete(selected, sourcePath);
 
-        MainWindow.GetInactiveView().Refresh();
+        var inactive = MainWindow.GetInactiveView();
+        inactive.Refresh(inactive.CurrentPos);
     }
 
     public override async Task CreateFolder(int focusedPos)

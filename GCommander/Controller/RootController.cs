@@ -17,7 +17,7 @@ class RootController : Controller
 {
     public const string Name = "root";
 
-    public override async Task ChangePathAsync(string? path, bool fromHistory)
+    public override async Task ChangePathAsync(string? path, bool fromHistory, int currentPos = -1)
     {
         view.OnItemsGet(true);
         var items = await Get();

@@ -103,7 +103,7 @@ class FolderView : Box
     public void SelectAllBeneath() => controller.SelectAllBeneath();
     public void ToggleSelection() => controller.ToggleSelection();
     public void ToggleSelection(int pos) => controller.ToggleSelection(pos);
-    public void Refresh() => ChangePath(Context.CurrentPath);
+    public void Refresh(int selectedPos = -1) => ChangePath(Context.CurrentPath, false, selectedPos);
     public void ShowFavorites() => ChangePath(FavoriteController.Name);
     
     public void OpenWith()
@@ -240,13 +240,13 @@ class FolderView : Box
 
     public void OnItemsGet(bool start) => ItemsSet?.Invoke(start);
 
-    public async void ChangePath(string path, bool fromHistory = false)
+    public async void ChangePath(string path, bool fromHistory = false, int selectedPos = -1)
     {
         try
         {
             StopRestriction();
             controller = Controller.GetFromPath(id, path, controller, this, Context);
-            await controller.ChangePathAsync(path, fromHistory);
+            await controller.ChangePathAsync(path, fromHistory, selectedPos);
         }
         catch (DirectoryNotFoundException dnfe)
         {
