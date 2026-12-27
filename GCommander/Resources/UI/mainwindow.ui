@@ -5,6 +5,7 @@
   <requires lib="gio" version="2.0"/>
   <requires lib="gtk" version="4.20"/>
   <requires lib="libadwaita" version="1.7"/>
+  <requires lib="webkitgtk" version="6.0"/>
   <object class="AdwApplicationWindow" id="window">
     <property name="content">
       <object class="AdwToolbarView">
@@ -19,14 +20,9 @@
               </object>
             </child>
             <child>
-              <object class="GtkPaned" id="viewerPaned">
-                <property name="end-child">
-                  <object class="GtkBox" id="viewer"/>
-                </property>
-                <property name="orientation">vertical</property>
-                <property name="start-child">
-                  <object class="GtkBox" id="folderpaned"/>
-                </property>
+              <object class="WebKitWebView" id="view">
+                <property name="hexpand">True</property>
+                <property name="vexpand">True</property>
               </object>
             </child>
             <child>

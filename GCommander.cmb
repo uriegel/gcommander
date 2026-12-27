@@ -2,10 +2,8 @@
 <!DOCTYPE cambalache-project SYSTEM "cambalache-project.dtd">
 <!-- Created with Cambalache 1.0.3 -->
 <cambalache-project version="1.0.0" target_tk="gtk-4.0" depends="libadwaita-1,webkitgtk-6.0">
-  <ui filename="GCommander/Resources/UI/mainwindow.ui" sha256="6913de93291dd82d420c76e14d1beef1e02949bc84b7f177f877f8e4c66d7a2e"/>
+  <ui filename="GCommander/Resources/UI/mainwindow.ui" sha256="d031106b53762310d1446085822453bd5054ad448482cdfa308a7df3a15a82c9"/>
   <ui filename="GCommander/Resources/UI/icon-name-item.ui" sha256="24da6d9e5e4b2293909bd243f25410c3faa55a48c55eed72a68dd2f069664ab9"/>
-  <ui filename="GCommander/Resources/UI/folderpaned.ui" sha256="55698a32b0255f340ad836b0e32f0dbc845630dbf7733176db8d6b5f4940cdff"/>
-  <ui filename="GCommander/Resources/UI/folderview.ui" sha256="c459c968e767e164de7cb6371d4f759eda1aa110ab7a43f6ca887983f1dd7036"/>
   <ui filename="GCommander/Resources/UI/viewer.ui" sha256="e1d09542c3cb3fadfaee77bd961691c318d3e384e372582234fd0f7eaf884105"/>
   <ui filename="GCommander/Resources/UI/date-exif.ui" sha256="bd11f6ddb5a70cff3f8076caa81705b3a7ec88897ddf2ee26d2f2232e66e988b"/>
   <ui filename="GCommander/Resources/UI/new-favorite.ui" sha256="da7d9bad9264ddc8348332636d5d3bb805f20ede9c05dfba682a83f808159d2b"/>

@@ -14,7 +14,9 @@ class MainWindow : ApplicationWindow
         if (w.HasValue && w.Value > 0 && h.HasValue && h.Value > 0)
             SetDefaultSize(w.Value, h.Value);
 
-//        OnRealize += () => folderpaned.Initialize(Width);
+        view.LoadUri("https://github.com/uriegel/view-split-react");
+
+        //        OnRealize += () => folderpaned.Initialize(Width);
 
         OnClose(async _ =>
         {
@@ -36,6 +38,8 @@ class MainWindow : ApplicationWindow
         });
     }
 
+    [Widget]
+    readonly WebView view = null!;
 }
 
 static class WindowExtensions
