@@ -14,7 +14,7 @@ class MainWindow : ApplicationWindow
         if (w.HasValue && w.Value > 0 && h.HasValue && h.Value > 0)
             SetDefaultSize(w.Value, h.Value);
 
-        view.LoadUri("https://github.com/uriegel/view-split-react");
+        view.LoadUri("http://localhost:8080/index.html");
 
         //        OnRealize += () => folderpaned.Initialize(Width);
 

@@ -10,6 +10,7 @@
   <ItemGroup>
     <PackageReference Include="Gtk4DotNet" Version="9.0.1" />
     <PackageReference Include="System.Reactive" Version="7.0.0" />
+    <PackageReference Include="WebServerLight" Version="2.6.2" />
   </ItemGroup>
 
   <ItemGroup>
@@ -86,6 +87,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="./Resources/style.css">
       <LogicalName>style</LogicalName>
+    </EmbeddedResource>
+		<EmbeddedResource Include="./Resources/Websites/index.html">
+      <LogicalName>/index.html</LogicalName>
+		</EmbeddedResource>      
+    <EmbeddedResource Include="./Resources/Websites/css/styles.css">
+      <LogicalName>/css/styles.css</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="./Resources/Websites/location/index.html">
       <LogicalName>location/index.html</LogicalName>
