@@ -6,10 +6,10 @@ class NewRemote : AdwAlertDialog
     {
         using var builder = Builder.FromDotNetResource("new-remote");
         var dialog = new NewRemote(builder, "dialog");
-        var res = await dialog.PresentAsync(MainWindow.Instance);
-        if (res == "cancel")
+        // var res = await dialog.PresentAsync(MainWindow.Instance);
+        // if (res == "cancel")
             return null;
-        return dialog.Result;
+//        return dialog.Result;
     }
 
     public RemoteDevice? Result
