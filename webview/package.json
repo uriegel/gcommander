@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "tsc --noEmit && esbuild src/index.ts --bundle --format=esm --target=es2022 --outfile=dist/index.js"
+    "build-debug": "tsc --noEmit && esbuild src/index.ts --bundle --format=esm --target=es2022 --outfile=dist/index.js",
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --format=esm --minify --tree-shaking=true --target=es2022 --outfile=dist/index.js"
   },
   "author": "",
   "license": "ISC",
