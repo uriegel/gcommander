@@ -13,6 +13,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "grid-splitter": "^2.0.0"
+    "grid-splitter": "^2.0.0",
+    "virtual-table-component": "^4.0.0"
   }
 }

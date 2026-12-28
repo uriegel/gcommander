@@ -8,26 +8,27 @@
 </head>
 
 <body>
-    <h1>Test Web Site</h1>
-
-    <p>
-        <button id="button">Test 1</button>
-        <button id="button2">Big Input</button>
-        <button id="buttonE">Exception</button>
-        <button id="button3">CORS</button>
-        <button id="button4">No Input</button>
-        <button id="button5">Send Text</button>
-        <button id="button6">Web Sockets</button>
-    </p>
-
     <grid-splitter id="splitter" orientation="HORIZONTAL">
         <div id="first" slot="first">
-            Hallo hallo hallo<br/>Hallo hallo hallo<br/>Hallo hallo hallo<br/>Hallo hallo hallo
+            <virtual-table id="table-left"></virtual-table>
         </div>
         <div id="second" slot="second">
-            Welt welt welt<br/>Welt welt welt
+            <virtual-table id="table-right"></virtual-table>
         </div>
     </grid-splitter>
+
+    <template id="item">
+        <tr>
+            <td>
+                <span>
+                    <img id="img" class="icon" style="height: 16px; vertical-align: bottom;" />
+                </span>
+                <span id="text"></span>
+            </td>
+            <td id="item2"></td>
+            <td id="item3"></td>
+        </tr>
+    </template>    
 
     <script type="module" src="scripts/index.js"></script>
 </body>
