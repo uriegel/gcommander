@@ -7,12 +7,13 @@ static class HttpServer
         => WebServer
             .New()
             .Logging(LogLevel.Info)
-            // TODo .Favicon("kirk")
+            // TODO .Favicon("kirk")
             .Http(8080)
             .WebsiteFromResource()
             .Route(MethodRoute
                 .New(Method.Post, OnPostError)
-                    .Add(PathRoute.New("/requests/init").Request(Init))
+                    .Add(PathRoute.New("/requests/table-left").Request(FolderView.RequestLeft))
+                    .Add(PathRoute.New("/requests/table-right").Request(FolderView.RequestRight))
             //.Add(PathRoute.New("/requests/getdrives").Request(GetDrives))
             //         .Add(PathRoute.New("/requests/getfiles").Request(GetFiles))
             //         .Add(PathRoute.New("/requests/getitemsfinished").Request(GetItemsFinished))
@@ -54,13 +55,6 @@ static class HttpServer
     static async Task OnPostError(Exception e, IRequest request)
     {
 
-    }
-
-    static async Task<bool> Init(IRequest request)
-    {
-        var nodata = await request.DeserializeAsync<NoData>();
-        await request.SendJsonAsync(new Object());
-        return true;
     }
 }
 

@@ -1,6 +1,6 @@
 import 'virtual-table-component'
 import { VirtualTable } from 'virtual-table-component'
-import { ItemsResult, jsonRequest } from './requests'
+import { ItemsResult, getJsonRequest } from './requests'
 
 type Item = {
     index: number    
@@ -51,17 +51,20 @@ export class FolderView {
                 index: index
             })))
         })
+        this.jsonRequest = getJsonRequest(id)
 
         this.init()
     }
 
     async init() {
         // chrome.webview.addEventListener('message', event => onEvent(event.data))
-        const itemsResult = await jsonRequest < {}, ItemsResult>("init", {})
+        const itemsResult = await this.jsonRequest<{}, ItemsResult>("init", {})
         //checkColumns(itemsResult.columns)
         //setItems(itemsResult.items)
         this.tableView.setPosition(itemsResult.pos)
     }
 
     private tableView: VirtualTable<Item>
+    private jsonRequest: <TIn, TOut>(cmd: string, msg: TIn) => Promise<TOut>
+
 }
