@@ -1,5 +1,6 @@
 import 'virtual-table-component'
 import { VirtualTable } from 'virtual-table-component'
+import { ItemsResult, jsonRequest } from './requests'
 
 type Item = {
     index: number    
@@ -9,24 +10,24 @@ type Item = {
 
 export class FolderView {
     constructor(id: string) {
-        const tableView = document.getElementById(id) as VirtualTable<Item>
-        tableView.setColumns([
+        this.tableView = document.getElementById(id) as VirtualTable<Item>
+        this.tableView.setColumns([
             { text: "Name", sortable: true, subColumn: "Type" },
             { text: "Date" },
             { text: "Size", isRightAligned: true, sortable: true },
         ])
-        tableView.addEventListener("create-rowitem", evt => {
+        this.tableView.addEventListener("create-rowitem", evt => {
             const template = document.getElementById('item') as HTMLTemplateElement
             const tr = (template.content.cloneNode(true) as HTMLElement).firstElementChild as HTMLTableRowElement
             evt.detail.tr = tr
         })
-        tableView.addEventListener("measure-rowitem", evt => {
+        this.tableView.addEventListener("measure-rowitem", evt => {
             const tr = evt.detail.tr
             const img = tr.querySelector('#img')
             const sp = tr.querySelector('#text') as HTMLSpanElement
             sp.textContent = 'Measuring...'
         })
-        tableView.addEventListener("render-rowitem", evt => {
+        this.tableView.addEventListener("render-rowitem", evt => {
             const item = evt.detail.item as Item
             const tr = evt.detail.tr as HTMLTableRowElement
             if (item.index == 10)
@@ -44,11 +45,23 @@ export class FolderView {
             element3.textContent = `${item.index}`
         })
         setTimeout(() => {
-            tableView.setItems(Array.from({ length: 70_000 }, (value, index) => ({
+            this.tableView.setItems(Array.from({ length: 70_000 }, (value, index) => ({
                 name: `Item with index: ${index}`,
                 date: "12/7/2026 14:18",
                 index: index
             })))
         })
+
+        this.init()
     }
+
+    async init() {
+        // chrome.webview.addEventListener('message', event => onEvent(event.data))
+        const itemsResult = await jsonRequest < {}, ItemsResult>("init", {})
+        //checkColumns(itemsResult.columns)
+        //setItems(itemsResult.items)
+        this.tableView.setPosition(itemsResult.pos)
+    }
+
+    private tableView: VirtualTable<Item>
 }

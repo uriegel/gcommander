@@ -10,9 +10,10 @@ static class HttpServer
             // TODo .Favicon("kirk")
             .Http(8080)
             .WebsiteFromResource()
-            // .Route(MethodRoute
-            //     .New(Method.Post, OnPostError)
-            //         .Add(PathRoute.New("/requests/getdrives").Request(GetDrives))
+            .Route(MethodRoute
+                .New(Method.Post, OnPostError)
+                    .Add(PathRoute.New("/requests/init").Request(Init))
+            //.Add(PathRoute.New("/requests/getdrives").Request(GetDrives))
             //         .Add(PathRoute.New("/requests/getfiles").Request(GetFiles))
             //         .Add(PathRoute.New("/requests/getitemsfinished").Request(GetItemsFinished))
             //         .Add(PathRoute.New("/requests/mount").Request(Mount))
@@ -39,7 +40,7 @@ static class HttpServer
             //         .Add(PathRoute.New("/requests/extendcopyitems").Request(ExtendCopyItems))
             //         .Add(PathRoute.New("/requests/seterrortext").Request(SetErrorText))
             //         .Add(PathRoute.New("/requests/removedrive").Request(RemoveDrive))
-            // )
+            )
             // .Route(MethodRoute
             //     .New(Method.Get)
             //         .Add(PathRoute.New("/iconfromname").Request(GetIconFromName))
@@ -49,4 +50,18 @@ static class HttpServer
             // )
             // .UseRange()
             .Build();
+
+    static async Task OnPostError(Exception e, IRequest request)
+    {
+
+    }
+
+    static async Task<bool> Init(IRequest request)
+    {
+        var nodata = await request.DeserializeAsync<NoData>();
+        await request.SendJsonAsync(new Object());
+        return true;
+    }
 }
+
+record NoData();
