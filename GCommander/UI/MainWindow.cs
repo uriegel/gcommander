@@ -14,6 +14,8 @@ class MainWindow : ApplicationWindow
         if (w.HasValue && w.Value > 0 && h.HasValue && h.Value > 0)
             SetDefaultSize(w.Value, h.Value);
 
+        using var settings = view.GetSettings();
+        settings.EnableDeveloperExtras = true;
         view.LoadUri("http://localhost:8080/index.html");
 
         //        OnRealize += () => folderpaned.Initialize(Width);

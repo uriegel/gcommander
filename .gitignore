@@ -1,3 +1,5 @@
 GCommander/bin
 GCommander/obj
 webview/node_modules
+webview/dist
+webview/package-lock.json
