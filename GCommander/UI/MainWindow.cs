@@ -40,6 +40,9 @@ class MainWindow : ApplicationWindow
         });
     }
 
+    readonly FolderView leftFolder = new ("Left");
+    readonly FolderView rightFolder= new ("Right");
+
     [Widget]
     readonly WebView view = null!;
 }
