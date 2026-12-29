@@ -1,3 +1,4 @@
+using Gtk4DotNet.Extensions;
 using WebServerLight;
 using WebServerLight.Routing;
 
@@ -7,7 +8,6 @@ static class HttpServer
         => WebServer
             .New()
             .Logging(LogLevel.Info)
-            // TODO .Favicon("kirk")
             .Http(8080)
             .WebsiteFromResource()
             .Route(MethodRoute
@@ -42,19 +42,31 @@ static class HttpServer
             //         .Add(PathRoute.New("/requests/seterrortext").Request(SetErrorText))
             //         .Add(PathRoute.New("/requests/removedrive").Request(RemoveDrive))
             )
-            // .Route(MethodRoute
-            //     .New(Method.Get)
-            //         .Add(PathRoute.New("/iconfromname").Request(GetIconFromName))
+            .Route(MethodRoute
+                .New(Method.Get)
+                    .Add(PathRoute.New("/iconfromname").Request(GetIconFromName))
             //         .Add(PathRoute.New("/iconfromext").Request(GetIconFromExtension))
             //         .Add(PathRoute.New("/file").Request(GetFile))
             //         .Add(PathRoute.New("/track").Request(GetTrack))
-            // )
+            )
             // .UseRange()
             .Build();
 
     static async Task OnPostError(Exception e, IRequest request)
     {
 
+    }
+
+    static async Task<bool> GetIconFromName(IRequest request)
+    {
+        var subPath = request.SubPath;
+        if (subPath == null)
+            return true;
+        var payload = await Icon.GetFromNameAsync(subPath);
+        if (payload.Length == 0)
+            payload = await Icon.GetFromNameAsync("application-x-executable", 32);
+        await request.SendAsync(payload, payload.IsSvg() ? "image/svg+xml" : "image/png");
+        return true;
     }
 }
 

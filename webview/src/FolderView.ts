@@ -7,7 +7,7 @@ import { Item } from './item'
 export class FolderView {
     constructor(id: string) {
         this.tableView = document.getElementById(id) as VirtualTable<Item>
-
+        this.tableView.setStylesheet("css/tableview.css")
         this.tableView.addEventListener("create-rowitem", evt => {
             const template = document.getElementById('item') as HTMLTemplateElement
             const tr = (template.content.cloneNode(true) as HTMLElement).firstElementChild as HTMLTableRowElement
@@ -59,12 +59,6 @@ export class FolderView {
     private async init() {
         // chrome.webview.addEventListener('message', event => onEvent(event.data))
         const itemsResult = await this.jsonRequest<{}, ItemsResult>("init", {})
-
-
-        console.log("itemsResult", itemsResult)
-
-
-
         this.checkColumns(itemsResult.columns)
         this.setItems(itemsResult.items)
         this.tableView.setPosition(itemsResult.pos)

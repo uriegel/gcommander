@@ -14,6 +14,8 @@ class RootController : Controller
         => new(GetColumnId(), false, [
             new("Name"),
             new("Bezeichnung"),
+            new("Mount"),
+            new("%", true),
             new("Größe", true)
         ]);
 
@@ -41,11 +43,13 @@ class RootController : Controller
                 child.Fsuse?.Length > 0 ? int.Parse(child.Fsuse[..^1]) : null,
                 child.Rm) ];
         SetNewPath(Name, fromHistory);
-        return ([.. items.Select((n, i) => new Item(n.Name, i == 0 ? "iconFromRes/Home" : n.GetIcon(), [
+        return ([.. items.Select((n, i) => new Item(n.Name, $"iconfromname/{n.IconName}", [
             n.Description,
+            n.mountPoint,
+            n.Use.HasValue ? $"{n.Use.Value}%" : "",
             n.Size.FormatSize().EmptyWhen0()
           ], null, !n.IsMounted)),
-            //new(FavoriteController.NAME, "iconFromRes/Starred", ["Favoriten"])
+            //new(FavoriteController.NAME, "iconfromname/Starred", ["Favoriten"])
         ], 0, items.Length, 0);
     }
 

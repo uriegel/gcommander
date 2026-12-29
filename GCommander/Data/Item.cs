@@ -5,7 +5,13 @@ record ItemsResult(
     Item[] Items, 
     int Pos);
 
-record Item(string Text, string Icon, string[] Values, ExifValue? ExifValue = null, bool Hidden = false, bool IsSelectable = false)
+record Item(
+    string Text,
+    string Icon,
+    string[] Values,
+    ExifValue? ExifValue = null,
+    bool Hidden = false,
+    bool IsSelectable = false)
 {
     // public static Item Get(FileItem item, string path)
     //     => new(item.Name, item.GetIcon(path), [item.DateTime.ToString("g"), item.Size.FormatSize(), item.Version?.Format() ?? ""], 

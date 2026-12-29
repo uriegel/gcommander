@@ -94,6 +94,9 @@
     <EmbeddedResource Include="./Resources/Websites/css/styles.css">
       <LogicalName>/css/styles.css</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="./Resources/Websites/css/tableview.css">
+      <LogicalName>/css/tableview.css</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="../webview/dist/index.js">
       <LogicalName>/scripts/index.js</LogicalName>
     </EmbeddedResource>

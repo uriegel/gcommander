@@ -9,15 +9,7 @@ record RootItem(
     string Type = DriveType.HARDDRIVE,
     int? Use = null,
     bool Removable = false
-)
-{
-    public string GetIcon(string _ = "")
-        => "iconFromRes/" + (Name == @"C:\"
-            ? "WindowsDrive"
-            : Removable
-            ? "RemovableDrive"
-            : "Drive");
-};
+);
 
 static class DriveType
 {

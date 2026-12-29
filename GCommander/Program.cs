@@ -15,3 +15,5 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
+// TODO Devtools
+// TODO dark mode

@@ -1,0 +1,18 @@
+tr.isHidden > td {
+    opacity: 0.5;
+}
+tr.exif > td:nth-child(2) {
+    color: blue;
+}
+tr.selected > td {
+    background-color: lightblue;
+}
+
+@media (prefers-color-scheme: dark) {
+    tr.selected > td {
+        background-color: darkblue;
+    }
+    tr.exif > td:nth-child(2) {
+        color: #ffff96;
+    }
+}
