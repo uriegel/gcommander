@@ -8,6 +8,8 @@ export class FolderView {
     constructor(id: string) {
         this.tableView = document.getElementById(id) as VirtualTable<Item>
         this.tableView.setStylesheet("css/tableview.css")
+        this.tableView.setOnColumnWidthChange(cols => this.onColumnWidthChange(cols))
+
         this.tableView.addEventListener("create-rowitem", evt => {
             const template = document.getElementById('item') as HTMLTemplateElement
             const tr = (template.content.cloneNode(true) as HTMLElement).firstElementChild as HTMLTableRowElement
@@ -80,6 +82,10 @@ export class FolderView {
             if (widthsStr)
                 this.tableView.setColumnWidths(JSON.parse(widthsStr))
         }
+    }
+
+    private onColumnWidthChange(cols: number[]) {
+        localStorage.setItem(`columnWidths-${this.colId}`, JSON.stringify(cols))
     }
 
     private tableView: VirtualTable<Item>
