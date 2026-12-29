@@ -1,9 +1,10 @@
 body {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: 'Ubuntu Sans', sans-serif;
+    color: rgb(35, 35, 35);
     margin: 0px;
     padding: 0px;
     overflow: hidden;
-    font-size: 75%;
+    font-size: 80%;
     height: 100vh;
     display: flex;
     flex-direction: column;
