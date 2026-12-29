@@ -2,51 +2,55 @@ import 'virtual-table-component'
 import { VirtualTable } from 'virtual-table-component'
 import { ItemsResult, getJsonRequest } from './requests'
 import { Columns } from './Columns'
-
-type Item = {
-    index: number    
-    name: string
-    date: string
-}
+import { Item } from './item'
 
 export class FolderView {
     constructor(id: string) {
         this.tableView = document.getElementById(id) as VirtualTable<Item>
-        // this.tableView.addEventListener("create-rowitem", evt => {
-        //     const template = document.getElementById('item') as HTMLTemplateElement
-        //     const tr = (template.content.cloneNode(true) as HTMLElement).firstElementChild as HTMLTableRowElement
-        //     evt.detail.tr = tr
-        // })
-        // this.tableView.addEventListener("measure-rowitem", evt => {
-        //     const tr = evt.detail.tr
-        //     const img = tr.querySelector('#img')
-        //     const sp = tr.querySelector('#text') as HTMLSpanElement
-        //     sp.textContent = 'Measuring...'
-        // })
-        // this.tableView.addEventListener("render-rowitem", evt => {
-        //     const item = evt.detail.item as Item
-        //     const tr = evt.detail.tr as HTMLTableRowElement
-        //     if (item.index == 10)
-        //         tr.classList.add("hidden")
-        //     else
-        //         tr.classList.remove("hidden")
-        //     const number = item.name.slice(-1)
-        //     const img = tr.querySelector('#img') as HTMLImageElement
-        //     img.src = `image/icon${number}`
-        //     const sp = tr.querySelector('#text') as HTMLSpanElement
-        //     sp.textContent = item.name
-        //     const element2 = tr.querySelector('#item2') as HTMLSpanElement
-        //     element2.textContent = item.date
-        //     const element3 = tr.querySelector('#item3') as HTMLSpanElement
-        //     element3.textContent = `${item.index}`
-        // })
-        // setTimeout(() => {
-        //     this.tableView.setItems(Array.from({ length: 70_000 }, (value, index) => ({
-        //         name: `Item with index: ${index}`,
-        //         date: "12/7/2026 14:18",
-        //         index: index
-        //     })))
-        // })
+
+        this.tableView.addEventListener("create-rowitem", evt => {
+            const template = document.getElementById('item') as HTMLTemplateElement
+            const tr = (template.content.cloneNode(true) as HTMLElement).firstElementChild as HTMLTableRowElement
+            for (let i = 0; i < this.columnCount - 1; i++) {
+                const td = document.createElement("td")
+                td.id = `item${i}`
+                tr.appendChild(td)
+            }
+            evt.detail.tr = tr
+        })
+        this.tableView.addEventListener("measure-rowitem", evt => {
+            const tr = evt.detail.tr
+            const sp = tr.querySelector('#text') as HTMLSpanElement
+            sp.textContent = 'Measuring...'
+        })
+        this.tableView.addEventListener("render-rowitem", evt => {
+            const tr = evt.detail.tr
+            const item = evt.detail.item as Item
+            if (item.hidden)
+                tr.classList.add("isHidden")
+            else
+                tr.classList.remove("isHidden")
+            if (item?.exifValue?.date)
+                tr.classList.add("exif")
+            else
+                tr.classList.remove("exif")
+            if (item.selected)
+                tr.classList.add("selected")
+            else
+                tr.classList.remove("selected")
+            const img = tr.querySelector('#img') as HTMLImageElement
+            img.src = item.icon
+            const sp = tr.querySelector('#text') as HTMLSpanElement
+            sp.textContent = item.text
+            for (let i = 0; i < this.columnCount; i++) {
+                const element = tr.querySelector(`#item${i}`) as HTMLElement
+                if (i == 0 && item?.exifValue?.date) 
+                    element.textContent = item?.exifValue?.date
+                else if (item.values.length > i)
+                    element.textContent = item.values[i]
+            }
+        })
+
         this.jsonRequest = getJsonRequest(id)
 
         this.init()
@@ -62,8 +66,15 @@ export class FolderView {
 
 
         this.checkColumns(itemsResult.columns)
-        //setItems(itemsResult.items)
+        this.setItems(itemsResult.items)
         this.tableView.setPosition(itemsResult.pos)
+    }
+
+    private async setItems(items: Item[]) {
+        this.tableView.setItems(items)
+        // itemsMap = createItemsMap(items)
+        // changeDetectionCancellation = true
+        // detectChanges()
     }
 
     private checkColumns(columns: Columns) {
