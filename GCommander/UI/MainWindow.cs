@@ -16,9 +16,10 @@ class MainWindow : ApplicationWindow
 
         using var settings = view.GetSettings();
         settings.EnableDeveloperExtras = true;
+        view.DisableContextMenu();
         view.LoadUri("http://localhost:8080/index.html");
 
-        //        OnRealize += () => folderpaned.Initialize(Width);
+        AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>J"));
 
         OnClose(async _ =>
         {
@@ -40,8 +41,10 @@ class MainWindow : ApplicationWindow
         });
     }
 
-    readonly FolderView leftFolder = new ("Left");
-    readonly FolderView rightFolder= new ("Right");
+    void ShowDevTools() => view.ShowInspector();
+
+    readonly FolderView leftFolder = new("Left");
+    readonly FolderView rightFolder = new("Right");
 
     [Widget]
     readonly WebView view = null!;
