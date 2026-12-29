@@ -5,9 +5,10 @@ class FolderView
     public static FolderView Left { get; private set; } = null!;
     public static FolderView Right { get; private set; } = null!;
 
+    public FolderContext Context { get; }
     public string Id { get; init; }
 
-    public Controller Controller { get; private set; } = new RootController();
+    public Controller Controller { get; }
 
     public FolderView(string id)
     {
@@ -16,6 +17,8 @@ class FolderView
             Left = this;
         else
             Right = this;
+        Context = new FolderContext(Id);
+        Controller = new RootController(Context);
         // TODO get controller from last time
     }
 
@@ -36,7 +39,11 @@ class FolderView
     async Task<bool> Init(IRequest request)
     {
         _ = await request.DeserializeAsync<NoData>();
-        await request.SendJsonAsync(new Object());
+        var columns = Controller.GetColumns();
+        var initpath = "";  // TODO settings.TryGetValue(key, out var value) ? (string)value : "";
+        (var items, _, var dirs, var files) = await Controller.GetItemsAsync(initpath, true);
+        var itemsResult = new ItemsResult(columns, items, 0);
+        await request.SendJsonAsync(itemsResult);
         return true;
     }
     static async Task<bool> NoData(IRequest request)

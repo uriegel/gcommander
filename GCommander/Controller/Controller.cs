@@ -1,4 +1,19 @@
-class Controller
+abstract class Controller
 {
+    public abstract string Name { get; }
+    public FolderContext Context { get; } = null!;
+
+    public abstract Columns GetColumns();
+    public abstract Task<(Item[] Items, int oldPos, int dirCount, int fileCount)> GetItemsAsync(
+        string path, bool controllerChanged, bool fromHistory = false);
+
+    protected Controller(FolderContext context) => Context = context;
+    protected string GetColumnId() => Context.Id + "-" + Name;  
     
+    protected void SetNewPath(string path, bool fromHistory = false)
+    {
+        if (!fromHistory)
+            Context.AddHistory(path);
+        Context.CurrentPath = path;
+    }
 }

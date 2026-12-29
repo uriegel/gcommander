@@ -1,26 +1,23 @@
-class RootItem(
-    string name,
-    string description,
-    long? size,
+record RootItem(
+    string Name,
+    string Description,
+    long Size,
     string mountPoint,
-    bool isMounted,
-    string iconName,
-    string? uuid = null,
-    string type = DriveType.HARDDRIVE,
-    int? use = null,
-    bool removable = false
-) : Item(name)
+    bool IsMounted,
+    string IconName,
+    string? Uuid = null,
+    string Type = DriveType.HARDDRIVE,
+    int? Use = null,
+    bool Removable = false
+)
 {
-    public string Description { get => description; }
-    public long? Size { get => size; }
-    public string MountPoint { get => mountPoint; }
-    public bool IsMounted { get => isMounted; } 
-    public string IconName { get => iconName; } 
-    public string? Uuid { get => uuid; } 
-    public string Type { get => type; } 
-    public int? Use { get => use; } 
-    public bool Removable { get => removable; } 
-}
+    public string GetIcon(string _ = "")
+        => "iconFromRes/" + (Name == @"C:\"
+            ? "WindowsDrive"
+            : Removable
+            ? "RemovableDrive"
+            : "Drive");
+};
 
 static class DriveType
 {

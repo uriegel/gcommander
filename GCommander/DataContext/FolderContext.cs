@@ -2,7 +2,10 @@ using System.ComponentModel;
 
 class FolderContext : INotifyPropertyChanged
 {
+    public string Id { get; set; }
     public bool IsLeft { get; set; }
+
+    public FolderContext(string id) => Id = id;
 
     public string CurrentPath
     {
