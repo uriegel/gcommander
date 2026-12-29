@@ -53,6 +53,17 @@ class RootController : Controller
         ], 0, items.Length, 0);
     }
 
+    public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(int pos)
+    {
+        var controller = pos == 0
+            ? new DirectoryController(Context)
+            // : pos == items.Length
+            // ? (Controller)new FavoriteController(Context)
+            : new DirectoryController(Context);
+        var columns = controller.GetColumns();
+        return (controller, columns, pos < items.Length ? items[pos].mountPoint : "", Name);
+    }
+
     RootItem[] items = [];
 }
 

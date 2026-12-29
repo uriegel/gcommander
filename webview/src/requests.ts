@@ -20,3 +20,7 @@ export interface ItemsResult {
     items: Item[]
     pos: number
 }
+
+export interface ProcessResult {
+    itemsResult?: ItemsResult
+}

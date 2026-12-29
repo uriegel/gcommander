@@ -19,7 +19,7 @@ class MainWindow : ApplicationWindow
         view.DisableContextMenu();
         view.LoadUri("http://localhost:8080/index.html");
 
-        AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>J"));
+        AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
 
         OnClose(async _ =>
         {

@@ -15,5 +15,12 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
+// TODO Automatically build ts debug release
+// TODO Initial focus
+// TODO tab control
+// TODO file icons
+// TODO sorting
+// TODO hidden
+// TODO Status bar
 // TODO root changes
 // TODO dark mode

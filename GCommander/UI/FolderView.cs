@@ -8,7 +8,7 @@ class FolderView
     public FolderContext Context { get; }
     public string Id { get; init; }
 
-    public Controller Controller { get; }
+    public Controller Controller { get; private set; }
 
     public FolderView(string id)
     {
@@ -25,14 +25,38 @@ class FolderView
     public static Task<bool> RequestLeft(IRequest request) => Left.Request(request);
     public static Task<bool> RequestRight(IRequest request) => Right.Request(request);
 
-    Task<bool> Request(IRequest request)
+    async Task<bool> Request(IRequest request)
     {
         switch (request.SubPath)
         {
             case "init":
-                return Init(request);
-            default: 
-                return NoData(request);
+                return await Init(request);
+            default:
+            {
+                if (request.SubPath?.StartsWith("process") == true)
+                {
+                    var pos = int.Parse(request.SubPath[8..]);
+                    if (Controller.Process(pos))
+                        return await NoData(request);
+                    else
+                    {
+                        var (controller, cols, newPath, _) = Controller.CheckPath(pos);
+                        var (items, oldPos, dirCount, fileCount) = await controller.GetItemsAsync(newPath, controller != this.Controller);
+                        if (Controller != controller)
+                        {
+                            //Controller.Dispose();
+                            Controller = controller;
+                        }
+                        Context.CurrentFileCount = fileCount;
+                        Context.CurrentDirectoryCount = dirCount;
+                        var itemsResult = new ItemsResult(cols, items, oldPos);
+                        var nodata = await request.DeserializeAsync<NoData>();
+                        await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
+                        return true;
+                    }
+                }
+            }
+            return await NoData(request);
         }
     }
 

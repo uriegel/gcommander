@@ -1,9 +1,9 @@
-using System.ComponentModel;
-
 record ItemsResult(
     Columns? Columns,
     Item[] Items, 
     int Pos);
+
+record ProcessResult(ItemsResult? ItemsResult =  null);
 
 record Item(
     string Text,
@@ -13,12 +13,12 @@ record Item(
     bool Hidden = false,
     bool IsSelectable = false)
 {
-    // public static Item Get(FileItem item, string path)
-    //     => new(item.Name, item.GetIcon(path), [item.DateTime.ToString("g"), item.Size.FormatSize(), item.Version?.Format() ?? ""], 
-    //         ExifValue.Create(item.ExifData), item.IsHidden, true);
+    public static Item Get(FileItem item, string path)
+        => new(item.Name, item.GetIcon(path), [item.DateTime.ToString("g"), item.Size.FormatSize()], 
+            ExifValue.Create(item.ExifData), item.IsHidden, true);
 
-    // public static Item Get(DirectoryItem item)
-    //     => new(item.Name, item.GetIcon(""), [item.DateTime.ToString("g"), "", ""], null, item.IsHidden, true);
+    public static Item Get(DirectoryItem item)
+        => new(item.Name, item.GetIcon(""), [item.DateTime.ToString("g"), "", ""], null, item.IsHidden, true);
 };
 
 record ExifValue(string? Date, double? Latitude, double? Longitude)

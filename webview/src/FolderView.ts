@@ -1,6 +1,6 @@
 import 'virtual-table-component'
 import { VirtualTable } from 'virtual-table-component'
-import { ItemsResult, getJsonRequest } from './requests'
+import { ItemsResult, ProcessResult, getJsonRequest } from './requests'
 import { Columns } from './Columns'
 import { Item } from './item'
 
@@ -53,6 +53,16 @@ export class FolderView {
             }
         })
 
+        this.tableView.addEventListener("process-selected", async evt => {
+            const res = await this.jsonRequest<{}, ProcessResult>(`process/${this.getPosition(evt.detail.pos)}`, {})
+            if (res.itemsResult) {
+                // stopRestriction()
+                this.checkColumns(res.itemsResult.columns)
+                this.setItems(res.itemsResult.items)
+                this.tableView.setPosition(res.itemsResult.pos)
+            }
+        })
+
         this.jsonRequest = getJsonRequest(id)
 
         this.init()
@@ -88,9 +98,19 @@ export class FolderView {
         localStorage.setItem(`columnWidths-${this.colId}`, JSON.stringify(cols))
     }
 
+    private getPosition(pos?: number) {
+    if (!pos)
+        pos = this.tableView.getPosition()
+//    if (!this.unrestrictedItems)
+        return pos;
+    // else {
+    //     const text = this.tableView.getItems()[pos].text
+    //     return this.unrestrictedItems.findIndex(n => n.text == text)
+    // }
+}
+
     private tableView: VirtualTable<Item>
     private colId: string = ""
     private columnCount = 0
     private jsonRequest: <TIn, TOut>(cmd: string, msg: TIn) => Promise<TOut>
-
 }

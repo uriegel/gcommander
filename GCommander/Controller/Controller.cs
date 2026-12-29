@@ -6,6 +6,8 @@ abstract class Controller
     public abstract Columns GetColumns();
     public abstract Task<(Item[] Items, int oldPos, int dirCount, int fileCount)> GetItemsAsync(
         string path, bool controllerChanged, bool fromHistory = false);
+    public virtual bool Process(int pos) => false;
+    public abstract (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(int pos);
 
     protected Controller(FolderContext context) => Context = context;
     protected string GetColumnId() => Context.Id + "-" + Name;  
