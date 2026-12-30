@@ -31,7 +31,7 @@ class MainContext : INotifyPropertyChanged
         }
     }
 
-    public int CurrentFileCount
+    public int CurrentFileCount 
     {
         get;
         set

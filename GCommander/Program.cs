@@ -15,13 +15,13 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
+// TODO Status websocket to folderView -> focused -> changeFolderContext
+// TODO Status bar adapted to focused view
 // TODO save last path
 // TODO exif
 // TODO refresh
 // TODO refresh when hidden
 // TODO sorting from webview
-// TODO Status bar 
-// TODO Status bar adapted to focused view
 // TODO root changes
 // TODO directory changes
 // TODO dark mode

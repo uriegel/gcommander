@@ -20,6 +20,14 @@ class MainWindow : ApplicationWindow
         view.LoadUri("http://localhost:8080/index.html");
         view.GrabFocus();
 
+        DataContext = MainContext.Instance;
+        MainContext.Instance.ChangeFolderContext(leftFolder.Context);
+        // statusText.Binding("label", nameof(MainContext.SelectedPath));
+        // statusText.Binding("visible", nameof(MainContext.StatusChoice), BindingFlags.Default, s => (StatusChoice?)s == StatusChoice.Status);
+        labelDirs.Binding("label", nameof(MainContext.CurrentDirectoryCount));
+        labelFiles.Binding("label", nameof(MainContext.CurrentFileCount));
+
+
         AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
         AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
 
@@ -50,6 +58,12 @@ class MainWindow : ApplicationWindow
 
     [Widget]
     readonly WebView view = null!;
+
+    [Widget]
+    readonly Label labelDirs = null!;
+
+    [Widget]
+    readonly Label labelFiles = null!;
 }
 
 static class WindowExtensions
