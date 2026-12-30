@@ -16,7 +16,7 @@ app.Run();
 server.Stop();
 
 // TODO sorting
-// TODO hidden
+// TODO refresh when hidden
 // TODO save last path
 // TODO Status bar 
 // TODO Status bar adapted to focused view

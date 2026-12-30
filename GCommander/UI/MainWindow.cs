@@ -21,6 +21,7 @@ class MainWindow : ApplicationWindow
         view.GrabFocus();
 
         AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
+        AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
 
         OnClose(async _ =>
         {

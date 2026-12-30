@@ -58,7 +58,7 @@ class DirectoryController : Controller
     (ItemBase[], int) MapViewItems(string? fromPath)
     {
         var filtered = items.Values
-// TODO            .Where(n => MainContext.Instance.ShowHidden || !n.IsHidden)
+            .Where(n => MainContext.Instance.ShowHiddenItems || !n.IsHidden)
 // TODO           .Order(new ItemsComparer(sortIndex, sortSubcolumn, sortDescending))
             .ToArray();
         var oldPos = fromPath != null ? filtered.TakeWhile(n => n.Name != fromPath).Count() : 0;
