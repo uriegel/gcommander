@@ -59,7 +59,7 @@ class DirectoryController : Controller
     {
         var filtered = items.Values
             .Where(n => MainContext.Instance.ShowHiddenItems || !n.IsHidden)
-// TODO           .Order(new ItemsComparer(sortIndex, sortSubcolumn, sortDescending))
+            .Order(new ItemsComparer(sortIndex, sortSubcolumn, sortDescending))
             .ToArray();
         var oldPos = fromPath != null ? filtered.TakeWhile(n => n.Name != fromPath).Count() : 0;
         return (filtered, oldPos);
@@ -77,4 +77,8 @@ class DirectoryController : Controller
 
     Dictionary<string, ItemBase> items = null!;
     ItemBase[] viewItems = null!;
+    int sortIndex;
+    bool sortDescending = false;
+    bool sortSubcolumn = false;
+
 }
