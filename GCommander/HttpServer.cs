@@ -50,11 +50,21 @@ static class HttpServer
             //         .Add(PathRoute.New("/track").Request(GetTrack))
             )
             // .UseRange()
+            .WebSocket("leftevents", LeftEvents)
+            .WebSocket("rightevents", RightEvents)
             .Build();
 
     static async Task OnPostError(Exception e, IRequest request)
     {
+    }
 
+    static void LeftEvents(IWebSocket s)
+    {
+    }
+
+    static void RightEvents(IWebSocket s)
+    {
+        
     }
 
     static async Task<bool> GetIconFromName(IRequest request)

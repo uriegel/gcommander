@@ -31,6 +31,9 @@ class FolderView
         {
             case "init":
                 return await Init(request);
+            case "onfocus":
+                MainContext.Instance.ChangeFolderContext(Context);
+                return await NoData(request);
             default:
             {
                 if (request.SubPath?.StartsWith("process") == true)
@@ -66,6 +69,8 @@ class FolderView
         var columns = Controller.GetColumns();
         var initpath = "";  // TODO settings.TryGetValue(key, out var value) ? (string)value : "";
         (var items, _, var dirs, var files) = await Controller.GetItemsAsync(initpath, true);
+        Context.CurrentDirectoryCount = dirs;
+        Context.CurrentFileCount = files;
         var itemsResult = new ItemsResult(columns, items, 0);
         await request.SendJsonAsync(itemsResult);
         return true;

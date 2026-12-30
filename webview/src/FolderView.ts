@@ -63,13 +63,18 @@ export class FolderView {
             }
         })
 
+        this.tableView.addEventListener("focusin", async () => 
+            await this.jsonRequest<{}, {}>("onfocus", {})
+        )
+
         this.jsonRequest = getJsonRequest(id)
 
         this.init()
     }
 
-    focus() {
+    async focus() {
         this.tableView.focus()
+        await this.jsonRequest<{}, {}>("onfocus", {})
     }
 
     isFocused() {

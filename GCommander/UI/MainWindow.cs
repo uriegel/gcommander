@@ -27,7 +27,6 @@ class MainWindow : ApplicationWindow
         labelDirs.Binding("label", nameof(MainContext.CurrentDirectoryCount));
         labelFiles.Binding("label", nameof(MainContext.CurrentFileCount));
 
-
         AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
         AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
 
