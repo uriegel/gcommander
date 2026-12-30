@@ -68,6 +68,14 @@ export class FolderView {
         this.init()
     }
 
+    focus() {
+        this.tableView.focus()
+    }
+
+    isFocused() {
+        return this.tableView.contains(document.activeElement)
+    }
+
     private async init() {
         // chrome.webview.addEventListener('message', event => onEvent(event.data))
         const itemsResult = await this.jsonRequest<{}, ItemsResult>("init", {})

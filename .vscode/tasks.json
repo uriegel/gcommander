@@ -18,7 +18,18 @@
             "presentation": {
                 "reveal": "silent"
             },
+            "dependsOn": [
+                "npm: build"
+            ],
             "problemMatcher": "$msCompile"
-        }
+        }, {
+            "label": "npm: build",
+            "type": "shell",
+            "command": "npm run build-debug",
+            "options": {
+                "cwd": "${workspaceFolder}/webview"
+            },
+            "problemMatcher": []
+        },
     ]
 }

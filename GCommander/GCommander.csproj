@@ -118,6 +118,18 @@
     <EmbeddedResource Include="./Resources/Websites/track/scripts/script.js">
       <LogicalName>track/scripts/script.js</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="./Resources/Images/go-up.png">
+      <LogicalName>go-up</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="./Resources/Images/starred.png">
+      <LogicalName>starred</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="./Resources/Images/mp4.png">
+      <LogicalName>mp4</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="./Resources/Images/jpg.png">
+      <LogicalName>jpg</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="./obj/$(Configuration)/net10.0/gsettings/gschemas.compiled">
       <LogicalName>gschemas</LogicalName>
     </EmbeddedResource> 

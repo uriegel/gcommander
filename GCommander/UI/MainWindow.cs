@@ -18,6 +18,7 @@ class MainWindow : ApplicationWindow
         settings.EnableDeveloperExtras = true;
         view.DisableContextMenu();
         view.LoadUri("http://localhost:8080/index.html");
+        view.GrabFocus();
 
         AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
 

@@ -6,13 +6,13 @@ abstract record ItemBase(string Name, bool IsHidden)
 }
 record ParentItem() : ItemBase("..", false)
 {
-    public override string GetIcon(string path) => "iconFromRes/GoUp";
+    public override string GetIcon(string path) => "iconfromname/go-up";
 }
 record DirectoryItem(string Name, bool IsHidden) : ItemBase(Name, IsHidden)
 {
     public DateTime DateTime { get; set; }
     public static DirectoryItem Create(DirectoryInfo info) => new(info.Name, info.IsHidden()) { DateTime = info.LastWriteTime };
-    public override string GetIcon(string path) => "iconFromRes/Folder";
+    public override string GetIcon(string path) => "iconfromname/folder-open";
 }
 record FileItem(string Name, bool IsVisible) : ItemBase(Name, IsVisible)
 {
@@ -25,7 +25,7 @@ record FileItem(string Name, bool IsVisible) : ItemBase(Name, IsVisible)
         DateTime = info.LastWriteTime
     };
     public override string GetIcon(string path)
-        => $"icon/{(Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? path.AppendPath(Name) : Name.GetFileExtension())}";
+        => $"iconfromext/{Name.GetFileExtension()}";
 }
 
 static class ViewItemExtensions

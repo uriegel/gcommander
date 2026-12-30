@@ -45,7 +45,7 @@ static class HttpServer
             .Route(MethodRoute
                 .New(Method.Get)
                     .Add(PathRoute.New("/iconfromname").Request(GetIconFromName))
-            //         .Add(PathRoute.New("/iconfromext").Request(GetIconFromExtension))
+                    .Add(PathRoute.New("/iconfromext").Request(GetIconFromExtension))
             //         .Add(PathRoute.New("/file").Request(GetFile))
             //         .Add(PathRoute.New("/track").Request(GetTrack))
             )
@@ -68,6 +68,18 @@ static class HttpServer
         await request.SendAsync(payload, payload.IsSvg() ? "image/svg+xml" : "image/png");
         return true;
     }
+
+    static async Task<bool> GetIconFromExtension(IRequest request)
+    {
+        var subPath = request.SubPath;
+        if (subPath == null)
+            return false;
+        var payload = await Icon.GetFromExtensionAsync(subPath.ToLowerInvariant());
+        await request.SendAsync(payload, payload.IsSvg() ? "image/svg+xml" : "image/png", StartTime);
+        return true;
+    }
+
+    static DateTime StartTime { get; } = DateTime.Now;
 }
 
 record NoData();
