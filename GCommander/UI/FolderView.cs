@@ -25,6 +25,13 @@ class FolderView
     public static Task<bool> RequestLeft(IRequest request) => Left.Request(request);
     public static Task<bool> RequestRight(IRequest request) => Right.Request(request);
 
+    public void SelectionChanged(int pos)
+    {   
+        // CurrentPos = pos;
+        // Context.SelectedPath = Controller.GetItemPath(pos);
+        // Context.ExifData = Controller.GetExifData(CurrentPos);
+    }
+
     async Task<bool> Request(IRequest request)
     {
         switch (request.SubPath)
@@ -57,6 +64,12 @@ class FolderView
                         await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
                         return true;
                     }
+                }
+                else if (request.SubPath?.StartsWith("onposition") == true)
+                {
+                    var pos = int.Parse(request.SubPath[11..]);
+                    Context.SelectedPath = Controller.OnPosition(pos);
+                    return await NoData(request);
                 }
             }
             return await NoData(request);

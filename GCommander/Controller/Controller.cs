@@ -6,6 +6,7 @@ abstract class Controller
     public abstract Columns GetColumns();
     public abstract Task<(Item[] Items, int oldPos, int dirCount, int fileCount)> GetItemsAsync(
         string path, bool controllerChanged, bool fromHistory = false);
+    public abstract string OnPosition(int pos);
     public virtual bool Process(int pos) => false;
     public abstract (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(int pos);
 

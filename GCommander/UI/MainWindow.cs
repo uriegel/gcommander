@@ -22,7 +22,7 @@ class MainWindow : ApplicationWindow
 
         DataContext = MainContext.Instance;
         MainContext.Instance.ChangeFolderContext(leftFolder.Context);
-        // statusText.Binding("label", nameof(MainContext.SelectedPath));
+        statusText.Binding("label", nameof(MainContext.SelectedPath));
         // statusText.Binding("visible", nameof(MainContext.StatusChoice), BindingFlags.Default, s => (StatusChoice?)s == StatusChoice.Status);
         labelDirs.Binding("label", nameof(MainContext.CurrentDirectoryCount));
         labelFiles.Binding("label", nameof(MainContext.CurrentFileCount));
@@ -57,6 +57,9 @@ class MainWindow : ApplicationWindow
 
     [Widget]
     readonly WebView view = null!;
+
+    [Widget]
+    readonly Label statusText = null!;
 
     [Widget]
     readonly Label labelDirs = null!;

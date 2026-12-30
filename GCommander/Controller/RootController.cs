@@ -64,6 +64,8 @@ class RootController : Controller
         return (controller, columns, pos < items.Length ? items[pos].mountPoint : "", Name);
     }
 
+    public override string OnPosition(int pos) => items[pos].Name;
+
     RootItem[] items = [];
 }
 

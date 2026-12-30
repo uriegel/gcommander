@@ -53,6 +53,10 @@ export class FolderView {
             }
         })
 
+        this.tableView.addEventListener("position-changed", async evt => {
+            await this.jsonRequest<{}, ProcessResult>(`onposition/${this.getPosition(evt.detail.pos)}`, {})
+        })
+
         this.tableView.addEventListener("process-selected", async evt => {
             const res = await this.jsonRequest<{}, ProcessResult>(`process/${this.getPosition(evt.detail.pos)}`, {})
             if (res.itemsResult) {

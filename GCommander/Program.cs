@@ -15,9 +15,11 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO Status bar current path
 // TODO save last path
 // TODO exif
+// TODO restriction
+// TODO path input
+// TODO selection
 // TODO refresh
 // TODO refresh when hidden
 // TODO sorting from webview

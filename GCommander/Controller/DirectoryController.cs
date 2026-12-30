@@ -49,11 +49,14 @@ class DirectoryController : Controller
         (viewItems, var oldPos) = MapViewItems(fromPath);
 
         // var enableEvents = watcher.Path == "";
-        // watcher.Path = Context.CurrentPath;
+        // watcher.Path = Context.CurrentPath;  
         // if (enableEvents)
         //     watcher.EnableRaisingEvents = true;
 
         return (MapItems(), oldPos, viewItems.Count(n => n is DirectoryItem), viewItems.Count(n => n is FileItem));    }
+
+    public override string OnPosition(int pos)
+        => pos < viewItems.Length ? Context.CurrentPath.AppendPath(viewItems[pos].Name) : Context.CurrentPath;
 
     (ItemBase[], int) MapViewItems(string? fromPath)
     {
