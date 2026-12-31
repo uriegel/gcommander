@@ -10,12 +10,22 @@
 <body>
     <grid-splitter id="splitter" orientation="HORIZONTAL">
         <div id="first" slot="first">
-            <virtual-table id="table-left"></virtual-table>
-            <input id="restriction-table-left" readOnly />
+            <div class="folderview">
+                <input class="pathinput" value="Das ist der Pfad"/>
+                <div>
+                    <virtual-table id="table-left"></virtual-table>
+                </div>
+                <input id="restriction-table-left" readOnly />
+            </div>
         </div>
         <div id="second" slot="second">
-            <virtual-table id="table-right"></virtual-table>
-            <input id="restriction-table-right" readOnly />
+            <div class="folderview">
+                <input class="pathinput" value="Das ist der Pfad"/>
+                <div>
+                    <virtual-table id="table-right"></virtual-table>    
+                </div>
+                <input id="restriction-table-right" readOnly />
+            </div>
         </div>
     </grid-splitter>
 
