@@ -199,6 +199,10 @@
             <attribute name="label">_Favoriten</attribute>
           </item>
           <item>
+            <attribute name="action">win.focusinput</attribute>
+            <attribute name="label">Pfadeingabe</attribute>
+          </item>
+          <item>
             <attribute name="action">win.adaptpath</attribute>
             <attribute name="label">_Gleichen Ordner öffnen</attribute>
           </item>

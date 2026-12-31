@@ -12,6 +12,7 @@ export class FolderView {
         this.tableView.setStylesheet("css/tableview.css")
         this.tableView.setOnColumnWidthChange(cols => this.onColumnWidthChange(cols))
         this.restriction = document.getElementById(`restriction-${id}`) as HTMLInputElement
+        this.pathInput = document.getElementById(`pathinput-${id}`) as HTMLInputElement
 
         this.tableView.addEventListener("create-rowitem", evt => {
             const template = document.getElementById('item') as HTMLTemplateElement
@@ -121,6 +122,14 @@ export class FolderView {
                 }
             }
         }) 
+
+        this.pathInput.addEventListener("keydown", evt => {
+            if (evt.key == "Tab") {
+                evt.preventDefault()
+                evt.stopPropagation()
+                this.tableView.focus()
+            }
+        })
 
         this.jsonRequest = getJsonRequest(id)
 
@@ -255,6 +264,7 @@ export class FolderView {
 
     private tableView: VirtualTable<Item>
     private restriction: HTMLInputElement
+    private pathInput: HTMLInputElement
     private colId: string = ""
     private itemsMap: Map<string, ItemMapItem> = new Map<string, ItemMapItem>()
     private columnCount = 0
