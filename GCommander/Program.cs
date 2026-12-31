@@ -15,11 +15,11 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO restriction
 // TODO path input
 // TODO selection
 // TODO refresh
 // TODO refresh when hidden
+// TODO History
 // TODO sorting from webview
 // TODO root changes
 // TODO directory changes

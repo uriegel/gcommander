@@ -70,7 +70,7 @@ export class FolderView {
         this.tableView.addEventListener("process-selected", async evt => {
             const res = await this.jsonRequest<{}, ProcessResult>(`process/${this.getPosition(evt.detail.pos)}`, {})
             if (res.itemsResult) {
-                // stopRestriction()
+                this.stopRestriction()
                 this.checkColumns(res.itemsResult.columns)
                 this.setItems(res.itemsResult.items)
                 this.tableView.setPosition(res.itemsResult.pos)
@@ -84,6 +84,24 @@ export class FolderView {
         this.tableView.addEventListener("keydown", evt => {
             if (evt.key == "Escape") 
                 this.stopRestriction()
+            else if (evt.key == "Backspace") {
+                if (!this.unrestrictedItems) {
+                    // TODO History
+                    // const response = await fetch(`request/history?forward=${evt.shiftKey}`)
+                    // const itemsResult = await response.json()
+                    //this.checkColumns(itemsResult.columns)
+                    //this.setItems(itemsResult.items)
+                }
+                else {
+                    this.restriction.value = this.restriction.value.slice(0, -1)
+                    if (!this.restriction.value)
+                        this.stopRestriction()
+                    else {
+                        const restricted = this.unrestrictedItems.filter(n => n.text.toLowerCase().startsWith(this.restriction.value))
+                        this.tableView.setItems(restricted)
+                    }
+                }
+            }
             else if (evt.key.length == 1) {
                 if (!this.unrestrictedItems) {
                     const items = this.tableView.getItems()
