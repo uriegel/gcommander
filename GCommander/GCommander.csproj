@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Gtk4DotNet" Version="9.0.1" />
+    <PackageReference Include="Gtk4DotNet" Version="9.0.2" />
     <PackageReference Include="System.Reactive" Version="7.0.0" />
     <PackageReference Include="WebServerLight" Version="2.7.0" />
   </ItemGroup>

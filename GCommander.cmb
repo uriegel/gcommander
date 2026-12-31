@@ -2,7 +2,7 @@
 <!DOCTYPE cambalache-project SYSTEM "cambalache-project.dtd">
 <!-- Created with Cambalache 1.0.3 -->
 <cambalache-project version="1.0.0" target_tk="gtk-4.0" depends="libadwaita-1,webkitgtk-6.0">
-  <ui filename="GCommander/Resources/UI/mainwindow.ui" sha256="d031106b53762310d1446085822453bd5054ad448482cdfa308a7df3a15a82c9"/>
+  <ui filename="GCommander/Resources/UI/mainwindow.ui" sha256="2d8485e31c7fcf35f846fd69fb1358650f6d485ddcc2342eebf7f0374653f329"/>
   <ui filename="GCommander/Resources/UI/icon-name-item.ui" sha256="24da6d9e5e4b2293909bd243f25410c3faa55a48c55eed72a68dd2f069664ab9"/>
   <ui filename="GCommander/Resources/UI/viewer.ui" sha256="e1d09542c3cb3fadfaee77bd961691c318d3e384e372582234fd0f7eaf884105"/>
   <ui filename="GCommander/Resources/UI/date-exif.ui" sha256="bd11f6ddb5a70cff3f8076caa81705b3a7ec88897ddf2ee26d2f2232e66e988b"/>

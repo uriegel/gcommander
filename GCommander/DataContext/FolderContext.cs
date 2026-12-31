@@ -48,21 +48,6 @@ class FolderContext : INotifyPropertyChanged
         }
     }
 
-    public string StatusBarText { get => InfoText ?? SelectedPath; }
-
-    public string? InfoText
-    {
-        get;
-        set
-        {
-            if (field != value)
-            {
-                field = value;
-                OnChanged(nameof(StatusBarText));
-            }
-        }
-    }
-
     public string SelectedPath
     {
         get;
@@ -71,7 +56,7 @@ class FolderContext : INotifyPropertyChanged
             if (field != value)
             {
                 field = value;
-                OnChanged(nameof(StatusBarText));
+                OnChanged(nameof(SelectedPath));
             }
         }
     } = string.Empty;

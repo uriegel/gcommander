@@ -22,10 +22,13 @@ class MainWindow : ApplicationWindow
 
         DataContext = MainContext.Instance;
         MainContext.Instance.ChangeFolderContext(leftFolder.Context);
-        statusText.Binding("label", nameof(MainContext.StatusBarText));
-        // statusText.Binding("visible", nameof(MainContext.StatusChoice), BindingFlags.Default, s => (StatusChoice?)s == StatusChoice.Status);
+        statusText.Binding("label", nameof(MainContext.SelectedPath));
+        statusText.Binding("visible", nameof(MainContext.StatusChoice), BindingFlags.Default, s => (StatusChoice?)s == StatusChoice.Status);
         labelDirs.Binding("label", nameof(MainContext.CurrentDirectoryCount));
         labelFiles.Binding("label", nameof(MainContext.CurrentFileCount));
+        backgroundActionText.SetBinding("label", nameof(MainContext.BackgroundAction), BindingFlags.Default, GetBackgroundAction);
+        backgroundActionText.Binding("visible", nameof(MainContext.StatusChoice), BindingFlags.Default, s => (StatusChoice?)s == StatusChoice.BackgroundAction);
+        actionBar.SetBindingToCss("info", nameof(MainContext.StatusChoice), s => (StatusChoice?)s == StatusChoice.BackgroundAction);
 
         AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
         AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
@@ -52,6 +55,16 @@ class MainWindow : ApplicationWindow
 
     void ShowDevTools() => view.ShowInspector();
 
+    string GetBackgroundAction(object? value)
+    {
+        if (value is BackgroundAction ba)
+        {
+            if (ba == BackgroundAction.ExifDatas)
+                return "Bild-Daten werden geholt...";
+        }
+        return "";
+    }    
+
     readonly FolderView leftFolder = new("Left");
     readonly FolderView rightFolder = new("Right");
 
@@ -59,13 +72,19 @@ class MainWindow : ApplicationWindow
     readonly WebView view = null!;
 
     [Widget]
-    readonly Label statusText = null!;
-
-    [Widget]
     readonly Label labelDirs = null!;
 
     [Widget]
     readonly Label labelFiles = null!;
+
+    [Widget]
+    readonly Label statusText = null!;
+
+    [Widget]
+    readonly Label backgroundActionText = null!;
+
+    [Widget]
+    readonly Widget actionBar = null!;
 }
 
 static class WindowExtensions

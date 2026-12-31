@@ -7,9 +7,9 @@ class ExtendedFileInfos : IDisposable
     public ExtendedFileInfos(FileChanges changes, string path, FolderContext context, IEnumerable<FileItem> items)
     {
         this.changes = changes;
-        context.InfoText = "Erweiterte Infos werden ermittelt...";
+        context.BackgroundAction = BackgroundAction.ExifDatas;
         task = Task.Run(() => GetAsync(path, context, items));
-        task.GetAwaiter().OnCompleted(() => context.InfoText = null);
+        task.GetAwaiter().OnCompleted(() => context.BackgroundAction = BackgroundAction.None);
     }
 
     async Task GetAsync(string path, FolderContext context, IEnumerable<FileItem> items)

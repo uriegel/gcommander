@@ -15,7 +15,6 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO Status info blue
 // TODO restriction
 // TODO path input
 // TODO selection
@@ -25,3 +24,4 @@ server.Stop();
 // TODO root changes
 // TODO directory changes
 // TODO dark mode
+// TODO viewer

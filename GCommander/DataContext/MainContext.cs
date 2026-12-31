@@ -180,7 +180,6 @@ class MainContext : INotifyPropertyChanged
             CurrentDirectoryCount = folderContext.CurrentDirectoryCount;
             CurrentFileCount = folderContext.CurrentFileCount;
             SelectedPath = folderContext.SelectedPath;
-            StatusBarText = folderContext.StatusBarText;
             ExifData = folderContext.ExifData;
             BackgroundAction = folderContext.BackgroundAction;
             // SelectedFiles = folderContext.SelectedFiles;
@@ -198,8 +197,8 @@ class MainContext : INotifyPropertyChanged
                 case nameof(CurrentFileCount):
                     CurrentFileCount = folderContext.CurrentFileCount;
                     break;
-                case nameof(StatusBarText):
-                    StatusBarText = folderContext.StatusBarText;
+                case nameof(SelectedPath):
+                    SelectedPath = folderContext.SelectedPath;
                     break;
                 case nameof(ExifData):
                     ExifData = folderContext.ExifData;
