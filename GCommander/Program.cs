@@ -15,7 +15,7 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO exif
+// TODO Status info blue
 // TODO restriction
 // TODO path input
 // TODO selection

@@ -52,7 +52,6 @@ class DirectoryController : Controller
         extendedFileInfos?.Dispose();
         extendedFileInfos = new(changes, Context.CurrentPath, Context, items.Values.SelectFilterNull(n => n as FileItem));
         (viewItems, var oldPos) = MapViewItems(fromPath);
-
         // var enableEvents = watcher.Path == "";
         // watcher.Path = Context.CurrentPath;  
         // if (enableEvents)
@@ -62,6 +61,10 @@ class DirectoryController : Controller
 
     public override string OnPosition(int pos)
         => pos < viewItems.Length ? Context.CurrentPath.AppendPath(viewItems[pos].Name) : Context.CurrentPath;
+
+    public override async Task<Change[]?> GetItemChangesAsync()
+        => await (changes?.GetItemsAsync()
+            ?? Task.FromResult<Change[]?>(null));
 
     (ItemBase[], int) MapViewItems(string? fromPath)
     {

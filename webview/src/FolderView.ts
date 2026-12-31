@@ -34,8 +34,14 @@ export class FolderView {
                 tr.classList.add("isHidden")
             else
                 tr.classList.remove("isHidden")
-            if (item?.exifValue?.date)
+            if (item?.exifValue?.date) {
+
+
+                console.log("Komischerweise Exif", item)
                 tr.classList.add("exif")
+
+
+            }
             else
                 tr.classList.remove("exif")
             if (item.selected)

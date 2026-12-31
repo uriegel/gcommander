@@ -25,21 +25,18 @@ class ExtendedFileInfos : IDisposable
             if (info != null)
             {
                 extendedItem.ExifData = info;
-// TODO         changes.AddChangedItem(Item.Get(extendedItem.Item, path));
+                changes.AddChangedItem(Item.Get(extendedItem, path));
             }
         }
         var timeNeeded = stoppwatch.Elapsed;
-
-
-        await Task.Delay(6000);
         Debug.WriteLine($"Get extended needed {timeNeeded.TotalMilliseconds} ms");
     }
 
     static bool IsExif(FileItem item)
     {
         var ext = item.Name.GetFileExtension();
-        return string.CompareOrdinal(ext, ".jpg") == 0
-           || string.CompareOrdinal(ext, ".png") == 0;
+        return string.Compare(ext, ".jpg", StringComparison.OrdinalIgnoreCase) == 0
+           || string.Compare(ext, ".png", StringComparison.OrdinalIgnoreCase) == 0;
     }
 
     readonly FileChanges changes;
