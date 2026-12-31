@@ -4,6 +4,19 @@ class MainContext : INotifyPropertyChanged
 {
     public static MainContext Instance = new();
 
+    public string? StatusBarText
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                OnChanged(nameof(StatusBarText));
+            }
+        }
+    }
+
     public string? SelectedPath
     {
         get;
@@ -13,7 +26,6 @@ class MainContext : INotifyPropertyChanged
             {
                 field = value;
                 OnChanged(nameof(SelectedPath));
-                //OnChanged(nameof(StatusChoice));
             }
         }
     }
@@ -168,6 +180,7 @@ class MainContext : INotifyPropertyChanged
             CurrentDirectoryCount = folderContext.CurrentDirectoryCount;
             CurrentFileCount = folderContext.CurrentFileCount;
             SelectedPath = folderContext.SelectedPath;
+            StatusBarText = folderContext.StatusBarText;
             ExifData = folderContext.ExifData;
             BackgroundAction = folderContext.BackgroundAction;
             // SelectedFiles = folderContext.SelectedFiles;
@@ -185,8 +198,8 @@ class MainContext : INotifyPropertyChanged
                 case nameof(CurrentFileCount):
                     CurrentFileCount = folderContext.CurrentFileCount;
                     break;
-                case nameof(SelectedPath):
-                    SelectedPath = folderContext.SelectedPath;
+                case nameof(StatusBarText):
+                    StatusBarText = folderContext.StatusBarText;
                     break;
                 case nameof(ExifData):
                     ExifData = folderContext.ExifData;

@@ -7,7 +7,7 @@ class DirectoryController : Controller
     public static DirectoryController Get(Controller? current, FolderContext context)
     => current is DirectoryController dirController
         ? dirController
-        : new DirectoryController(context); // TODO .SideEffect(_ => current?.Dispose());
+        : new DirectoryController(context.SideEffect(_ => current?.Dispose()));
 
     public DirectoryController(FolderContext context) : base(context) { }
 
@@ -47,10 +47,10 @@ class DirectoryController : Controller
         var fromPath = !controllerChanged && dirInfo.FullName.Length < Context.CurrentPath.Length ? Context.CurrentPath[dirInfo.FullName.Length..].Trim('/') : null;
         SetNewPath(dirInfo.FullName, fromHistory);
         items = ((ItemBase[])[new ParentItem(), .. dirItems, .. fileItems]).ToDictionary(n => n.Name);
-        //changes?.Dispose();
-        //changes = new();
-        //extendedFileInfos?.Dispose();
-        //extendedFileInfos = new(changes, Context.CurrentPath, Context, items.Values.SelectFilterNull(n => n as FileItem));
+        changes?.Dispose();
+        changes = new();
+        extendedFileInfos?.Dispose();
+        extendedFileInfos = new(changes, Context.CurrentPath, Context, items.Values.SelectFilterNull(n => n as FileItem));
         (viewItems, var oldPos) = MapViewItems(fromPath);
 
         // var enableEvents = watcher.Path == "";
@@ -88,5 +88,28 @@ class DirectoryController : Controller
     int sortIndex;
     bool sortDescending = false;
     bool sortSubcolumn = false;
+    ExtendedFileInfos? extendedFileInfos;
+    FileChanges? changes;
 
+    #region IDispose
+
+    protected override void Dispose(bool disposing)
+    {
+        if (!disposedValue)
+        {
+            if (disposing)
+            {
+                // Verwalteten Zustand (verwaltete Objekte) bereinigen
+                // watcher.Dispose();
+            }
+
+            // Nicht verwaltete Ressourcen (nicht verwaltete Objekte) freigeben und Finalizer überschreiben
+            // Große Felder auf NULL setzen
+            disposedValue = true;
+        }
+    }
+
+    bool disposedValue;
+
+    #endregion    
 }

@@ -2,7 +2,9 @@ import 'virtual-table-component'
 import { VirtualTable } from 'virtual-table-component'
 import { ItemsResult, ProcessResult, getJsonRequest } from './requests'
 import { Columns } from './Columns'
-import { Item } from './item'
+import { Item, ItemMapItem } from './item'
+import { FileChanges } from './FileChanges'
+import { delayAsync } from 'functional-extensions'
 
 export class FolderView {
     constructor(id: string) {
@@ -44,12 +46,13 @@ export class FolderView {
             img.src = item.icon
             const sp = tr.querySelector('#text') as HTMLSpanElement
             sp.textContent = item.text
-            for (let i = 0; i < this.columnCount; i++) {
+            for (let i = 0; i < this.columnCount - 1; i++) {
                 const element = tr.querySelector(`#item${i}`) as HTMLElement
-                if (i == 0 && item?.exifValue?.date) 
+                if (i == 0 && item?.exifValue?.date)
                     element.textContent = item?.exifValue?.date
-                else if (item.values.length > i)
+                else if (item.values.length > i) {
                     element.textContent = item.values[i]
+                }
             }
         })
 
@@ -86,7 +89,6 @@ export class FolderView {
     }
 
     private async init() {
-        // chrome.webview.addEventListener('message', event => onEvent(event.data))
         const itemsResult = await this.jsonRequest<{}, ItemsResult>("init", {})
         this.checkColumns(itemsResult.columns)
         this.setItems(itemsResult.items)
@@ -95,9 +97,73 @@ export class FolderView {
 
     private async setItems(items: Item[]) {
         this.tableView.setItems(items)
-        // itemsMap = createItemsMap(items)
-        // changeDetectionCancellation = true
-        // detectChanges()
+        this.itemsMap = this.createItemsMap(items)
+        this.changeDetectionCancellation = true
+        this.detectChanges()
+    }
+
+    private createItemsMap(items: Item[]) {
+        return new Map(items.map((item, idx) => [item.text, { item, idx }]))
+    }
+
+    private async detectChanges() {
+        this.changeDetectionCancellation = false
+        while (!this.changeDetectionCancellation) {
+            const res = await this.jsonRequest<{}, FileChanges>("getFileChanges", {})
+            console.log("Changes", res)
+            if (res.changes == undefined)
+                break
+
+            res.changes.forEach(n => {
+                if (n.item) {
+                    const item = this.itemsMap.get(n.item.text)?.item
+                    if (item && n.item.exifValue)
+                        item.exifValue = n.item.exifValue
+                    if (item && n.item.values.length == 3)
+                        item.values = n.item.values
+                } else if (n.deleted) {
+                    if (!this.unrestrictedItems) {
+                        let items = this.tableView.getItems()
+                        items = items.filter((_, i) => i != n.deleted?.position)
+                        this.tableView.setItems(items, true)
+                        this.itemsMap = this.createItemsMap(items)
+                        this.tableView.setPosition(n.deleted.selection)
+                    } else {
+                        this.unrestrictedItems = this.unrestrictedItems.filter((_, i) => i != n.deleted?.position)
+                        this.itemsMap = this.createItemsMap(this.unrestrictedItems)
+                    }
+                } else if (n.created) {
+                    if (!this.unrestrictedItems) {
+                        let items = this.tableView.getItems()
+                        items = [...items.slice(0, n.created.position), n.created.item, ...items.slice(n.created.position)]
+                        this.tableView.setItems(items, true)
+                        this.itemsMap = this.createItemsMap(items)
+                        this.tableView.setPosition(n.created.selection)
+                    } else {
+                        this.unrestrictedItems = [
+                            ...this.unrestrictedItems.slice(0, n.created.position), n.created.item, ...this.unrestrictedItems.slice(n.created.position)
+                        ]
+                        this.itemsMap = this.createItemsMap(this.unrestrictedItems)
+                    }
+                } else if (n.renamed) {
+                    if (!this.unrestrictedItems) {
+                        let items = this.tableView.getItems()
+                        items = items.filter((_, i) => i != n.renamed?.oldPosition)
+                        items = [...items.slice(0, n.renamed.position), n.renamed.item, ...items.slice(n.renamed.position)]
+                        this.tableView.setItems(items, true)
+                        this.itemsMap = this.createItemsMap(items)
+                        this.tableView.setPosition(n.renamed.selection)
+                    } else {
+                        this.unrestrictedItems = this.unrestrictedItems.filter((_, i) => i != n.renamed?.oldPosition)
+                        this.unrestrictedItems = [
+                            ...this.unrestrictedItems.slice(0, n.renamed.position), n.renamed.item, ...this.unrestrictedItems.slice(n.renamed.position)]
+                        this.itemsMap = this.createItemsMap(this.unrestrictedItems)
+                    }
+                }
+            })
+            this.tableView.refresh()
+            await delayAsync(40)
+        }
     }
 
     private checkColumns(columns: Columns) {
@@ -128,6 +194,9 @@ export class FolderView {
 
     private tableView: VirtualTable<Item>
     private colId: string = ""
+    private itemsMap: Map<string, ItemMapItem> = new Map<string, ItemMapItem>()
     private columnCount = 0
     private jsonRequest: <TIn, TOut>(cmd: string, msg: TIn) => Promise<TOut>
+    private changeDetectionCancellation = false
+    private unrestrictedItems: Item[] | undefined
 }

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Gtk4DotNet;
 using WebServerLight;
 
@@ -42,6 +43,13 @@ class FolderView
             case "onfocus":
                 MainContext.Instance.ChangeFolderContext(Context);
                 return await NoData(request);
+            case "getFileChanges":
+            {
+                var _ = await request.DeserializeAsync<NoData>();
+                var items = await Controller.GetItemChangesAsync();
+                await request.SendJsonAsync(new ChangesResult(items));
+                return true;
+            }
             default:
             {
                 if (request.SubPath?.StartsWith("process") == true)

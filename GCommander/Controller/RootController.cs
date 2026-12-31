@@ -11,7 +11,7 @@ class RootController : Controller
     public static RootController Get(Controller? current, FolderContext context)
         => current is RootController rootController
             ? rootController
-            : new RootController(context); // TODO .SideEffect(_ => current?.Dispose());
+            : new RootController(context.SideEffect(_ => current?.Dispose()));
 
     public RootController(FolderContext context) : base(context) { }
 
