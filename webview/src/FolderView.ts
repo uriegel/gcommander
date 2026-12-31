@@ -11,6 +11,7 @@ export class FolderView {
         this.tableView = document.getElementById(id) as VirtualTable<Item>
         this.tableView.setStylesheet("css/tableview.css")
         this.tableView.setOnColumnWidthChange(cols => this.onColumnWidthChange(cols))
+        this.restriction = document.getElementById(`restriction-${id}`) as HTMLInputElement
 
         this.tableView.addEventListener("create-rowitem", evt => {
             const template = document.getElementById('item') as HTMLTemplateElement
@@ -79,6 +80,29 @@ export class FolderView {
         this.tableView.addEventListener("focusin", async () => 
             await this.jsonRequest<{}, {}>("onfocus", {})
         )
+
+        this.tableView.addEventListener("keydown", evt => {
+            if (evt.key == "Escape") 
+                this.stopRestriction()
+            else if (evt.key.length == 1) {
+                if (!this.unrestrictedItems) {
+                    const items = this.tableView.getItems()
+                    const restricted = items.filter(n => n.text.toLowerCase().startsWith(evt.key))
+                    if (restricted.length > 0) {
+                        this.unrestrictedItems = items
+                        this.tableView.setItems(restricted)
+                        this.restriction.classList.add("show")
+                        this.restriction.value += evt.key
+                    }
+                } else {
+                    const restricted = this.unrestrictedItems.filter(n => n.text.toLowerCase().startsWith(this.restriction.value + evt.key))
+                    if (restricted.length > 0) {
+                        this.tableView.setItems(restricted)
+                        this.restriction.value += evt.key
+                    }
+                }
+            }
+        }) 
 
         this.jsonRequest = getJsonRequest(id)
 
@@ -188,17 +212,31 @@ export class FolderView {
     }
 
     private getPosition(pos?: number) {
-    if (!pos)
-        pos = this.tableView.getPosition()
-//    if (!this.unrestrictedItems)
-        return pos;
-    // else {
-    //     const text = this.tableView.getItems()[pos].text
-    //     return this.unrestrictedItems.findIndex(n => n.text == text)
-    // }
-}
+        if (!pos)
+            pos = this.tableView.getPosition()
+        if (!this.unrestrictedItems)
+            return pos;
+        else {
+            const text = this.tableView.getItems()[pos].text
+            return this.unrestrictedItems.findIndex(n => n.text == text)
+        }
+    }
+
+    private stopRestriction() {
+        if (this.unrestrictedItems) {
+            this.restriction.value = ""
+            const pos = this.tableView.getPosition()
+            const text = this.tableView.getItems()[pos].text
+            const lastPos = Math.max(this.unrestrictedItems.findIndex(n => n.text == text), 0)
+            this.tableView.setItems(this.unrestrictedItems, true)
+            this.tableView.setPosition(lastPos)
+            this.unrestrictedItems = undefined
+            this.restriction.classList.remove("show")
+        }
+    }
 
     private tableView: VirtualTable<Item>
+    private restriction: HTMLInputElement
     private colId: string = ""
     private itemsMap: Map<string, ItemMapItem> = new Map<string, ItemMapItem>()
     private columnCount = 0

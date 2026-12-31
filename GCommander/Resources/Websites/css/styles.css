@@ -13,6 +13,14 @@ body {
     -webkit-user-select: none;    
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    --restriction-background-color: white;
+}
+@media (prefers-color-scheme: dark) {
+    body {
+        color: lightgray;
+        background-color: #2f2f2f;
+        --restriction-background-color: #222;
+    }
 }
 
 #root {
@@ -32,4 +40,29 @@ body {
     position: relative;
     width: 100%;
     height: 100%;
+}
+
+#restriction-table-left, #restriction-table-right {
+    width: 0%;
+    opacity: 0;
+    bottom: 10px;
+    height: 0px;
+    position: absolute;
+    left: 5px;
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 1px 3px;
+    border-style: solid;
+    border-color: gray;
+    outline-style: none;
+    color: var(--vtc-color);
+    background-color: var(--restriction-background-color);
+    box-shadow: 3px 5px 12px 3px rgba(136, 136, 136, 0.55);
+    transition: opacity 0.5s, width 0.5s, height 0.5s;
+}
+
+#restriction-table-left.show, #restriction-table-right.show {
+    width: 70%;
+    height: 18px;
+    opacity: 1;
 }
