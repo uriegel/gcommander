@@ -1,12 +1,17 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-
+using CsTools.Extensions;
 using static CsTools.ProcessCmd;
 
 class RootController : Controller
 {
     public static string NAME { get => "root"; }
     public override string Name { get; } = NAME;
+
+    public static RootController Get(Controller? current, FolderContext context)
+        => current is RootController rootController
+            ? rootController
+            : new RootController(context); // TODO .SideEffect(_ => current?.Dispose());
 
     public RootController(FolderContext context) : base(context) { }
 

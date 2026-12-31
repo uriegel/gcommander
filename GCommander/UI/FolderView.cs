@@ -1,3 +1,4 @@
+using Gtk4DotNet;
 using WebServerLight;
 
 class FolderView
@@ -18,8 +19,8 @@ class FolderView
         else
             Right = this;
         Context = new FolderContext(Id);
-        Controller = new RootController(Context);
-        // TODO get controller from last time
+        var initpath = Application.Settings.GetString($"path-{Context.Id}".ToLowerInvariant()) ?? "";
+        Controller = Controller.GetFromPath(initpath, null, Context);
     }
 
     public static Task<bool> RequestLeft(IRequest request) => Left.Request(request);
@@ -80,7 +81,7 @@ class FolderView
     {
         _ = await request.DeserializeAsync<NoData>();
         var columns = Controller.GetColumns();
-        var initpath = "";  // TODO settings.TryGetValue(key, out var value) ? (string)value : "";
+        var initpath = Application.Settings.GetString($"path-{Context.Id}".ToLowerInvariant()) ?? "";
         (var items, _, var dirs, var files) = await Controller.GetItemsAsync(initpath, true);
         Context.CurrentDirectoryCount = dirs;
         Context.CurrentFileCount = files;

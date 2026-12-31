@@ -3,6 +3,16 @@ abstract class Controller
     public abstract string Name { get; }
     public FolderContext Context { get; } = null!;
 
+    public static Controller GetFromPath(string? path, Controller? current, FolderContext context)
+    {
+        if (path == null || path == "/.." || path.Length == 0 || path == RootController.NAME)
+            return RootController.Get(current, context);
+        // else if(path == FavoriteController.NAME)
+        //     return FavoriteController.Get(current, context);
+        else
+            return DirectoryController.Get(current, context); ;
+    }
+    
     public abstract Columns GetColumns();
     public abstract Task<(Item[] Items, int oldPos, int dirCount, int fileCount)> GetItemsAsync(
         string path, bool controllerChanged, bool fromHistory = false);

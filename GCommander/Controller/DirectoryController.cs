@@ -4,6 +4,11 @@ class DirectoryController : Controller
 {
     public override string Name { get; } = "File";
 
+    public static DirectoryController Get(Controller? current, FolderContext context)
+    => current is DirectoryController dirController
+        ? dirController
+        : new DirectoryController(context); // TODO .SideEffect(_ => current?.Dispose());
+
     public DirectoryController(FolderContext context) : base(context) { }
 
     public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(int pos)

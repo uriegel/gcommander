@@ -15,7 +15,6 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO save last path
 // TODO exif
 // TODO restriction
 // TODO path input

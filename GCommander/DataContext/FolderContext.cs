@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Gtk4DotNet;
 
 class FolderContext : INotifyPropertyChanged
 {
@@ -15,6 +16,7 @@ class FolderContext : INotifyPropertyChanged
             if (field != value)
             {
                 field = value;
+                Application.Settings.SetString($"path-{Id}".ToLowerInvariant(), value);
                 OnChanged(nameof(CurrentPath));
             }
         }
