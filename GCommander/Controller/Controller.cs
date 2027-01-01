@@ -16,9 +16,9 @@ abstract class Controller : IDisposable
     public abstract Columns GetColumns();
     public abstract Task<(Item[] Items, int oldPos, int dirCount, int fileCount)> GetItemsAsync(
         string path, bool controllerChanged, bool fromHistory = false);
-    public abstract string OnPosition(int pos);
-    public virtual bool Process(int pos) => false;
-    public abstract (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(int pos);
+    public abstract string OnPosition(string item);
+    public virtual bool Process(string item) => false;
+    public abstract (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item);
 
     public virtual Task<Change[]?> GetItemChangesAsync() => Task.FromResult<Change[]?>(null);
 

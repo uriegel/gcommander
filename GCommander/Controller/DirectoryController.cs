@@ -11,10 +11,10 @@ class DirectoryController : Controller
 
     public DirectoryController(FolderContext context) : base(context) { }
 
-    public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(int pos)
+    public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item)
     {
-        return pos != 0
-            ? (this, null, Context.CurrentPath.AppendPath(viewItems[pos].Name), "")
+        return item != ".."
+            ? (this, null, Context.CurrentPath.AppendPath(item), "")
             : new DirectoryInfo(Context.CurrentPath).Parent?.FullName is string newPath
             ? (this, null, newPath, Context.CurrentPath)
             : NewRootController();
@@ -59,8 +59,8 @@ class DirectoryController : Controller
 
         return (MapItems(), oldPos, viewItems.Count(n => n is DirectoryItem), viewItems.Count(n => n is FileItem));    }
 
-    public override string OnPosition(int pos)
-        => pos < viewItems.Length ? Context.CurrentPath.AppendPath(viewItems[pos].Name) : Context.CurrentPath;
+    public override string OnPosition(string item)
+        => Context.CurrentPath.AppendPath(item);
 
     public override async Task<Change[]?> GetItemChangesAsync()
         => await (changes?.GetItemsAsync()

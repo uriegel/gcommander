@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Gtk4DotNet;
 
 class MainContext : INotifyPropertyChanged
 {
@@ -214,7 +215,8 @@ class MainContext : INotifyPropertyChanged
             }
     }
 
-    void OnChanged(string name) => PropertyChanged?.Invoke(this, new(name));
+    void OnChanged(string name) 
+        => Gtk.BeginInvoke(200, () => PropertyChanged?.Invoke(this, new(name)));
 }
 
 enum PreviewMode

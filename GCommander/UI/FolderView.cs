@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using Gtk4DotNet;
 using WebServerLight;
 
@@ -36,52 +35,59 @@ class FolderView
 
     async Task<bool> Request(IRequest request)
     {
-        switch (request.SubPath)
+        try
         {
-            case "init":
-                return await Init(request);
-            case "onfocus":
-                MainContext.Instance.ChangeFolderContext(Context);
-                return await NoData(request);
-            case "getFileChanges":
+            switch (request.SubPath)
             {
-                var _ = await request.DeserializeAsync<NoData>();
-                var items = await Controller.GetItemChangesAsync();
-                await request.SendJsonAsync(new ChangesResult(items));
-                return true;
-            }
-            default:
-            {
-                if (request.SubPath?.StartsWith("process") == true)
-                {
-                    var pos = int.Parse(request.SubPath[8..]);
-                    if (Controller.Process(pos))
-                        return await NoData(request);
-                    else
+                case "init":
+                    return await Init(request);
+                case "onfocus":
+                    MainContext.Instance.ChangeFolderContext(Context);
+                    return await NoData(request, true);
+                case "getFileChanges":
                     {
-                        var (controller, cols, newPath, _) = Controller.CheckPath(pos);
-                        var (items, oldPos, dirCount, fileCount) = await controller.GetItemsAsync(newPath, controller != this.Controller);
-                        if (Controller != controller)
-                        {
-                            //Controller.Dispose();
-                            Controller = controller;
-                        }
-                        Context.CurrentFileCount = fileCount;
-                        Context.CurrentDirectoryCount = dirCount;
-                        var itemsResult = new ItemsResult(cols, items, oldPos);
-                        var nodata = await request.DeserializeAsync<NoData>();
-                        await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
+                        var _ = await request.DeserializeAsync<NoData>();
+                        var items = await Controller.GetItemChangesAsync();
+                        await request.SendJsonAsync(new ChangesResult(items));
                         return true;
                     }
-                }
-                else if (request.SubPath?.StartsWith("onposition") == true)
-                {
-                    var pos = int.Parse(request.SubPath[11..]);
-                    Context.SelectedPath = Controller.OnPosition(pos);
-                    return await NoData(request);
-                }
+                case "process":
+                    {
+                        var item = await request.DeserializeAsync<RequestItem>();
+                        if (item == null || Controller.Process(item.Name))
+                            return await NoData(request, false);
+                        else
+                        {
+                            var (controller, cols, newPath, _) = Controller.CheckPath(item.Name);
+                            var (items, oldPos, dirCount, fileCount) = await controller.GetItemsAsync(newPath, controller != Controller);
+                            if (Controller != controller)
+                            {
+                                Controller.Dispose();
+                                Controller = controller;
+                            }
+                            Context.CurrentFileCount = fileCount;
+                            Context.CurrentDirectoryCount = dirCount;
+                            var itemsResult = new ItemsResult(cols, items, oldPos);
+                            await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
+                            return true;
+                        }
+                    }
+                case "onposition":
+                    {
+                        var item = await request.DeserializeAsync<RequestItem>();
+                        if (item != null)
+                            Context.SelectedPath = Controller.OnPosition(item.Name);
+                        return await NoData(request, false);
+                    }
+                default:
+                    return await NoData(request, true);
             }
-            return await NoData(request);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine($"Error in request: {e}");
+            await request.Send404Async();
+            return true;
         }
     }
 
@@ -97,9 +103,10 @@ class FolderView
         await request.SendJsonAsync(itemsResult);
         return true;
     }
-    static async Task<bool> NoData(IRequest request)
+    static async Task<bool> NoData(IRequest request, bool consumeInput)
     {
-        var nodata = await request.DeserializeAsync<NoData>();
+        if (consumeInput)
+            _ = await request.DeserializeAsync<NoData>();    
         await request.SendJsonAsync(new object());
         return true;
     }

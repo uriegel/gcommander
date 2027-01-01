@@ -27,7 +27,7 @@ class RootController : Controller
     public override async Task<(Item[] Items, int oldPos, int dirCount, int fileCount)> GetItemsAsync(
         string path, bool controllerChanged, bool fromHistory = false)
     {
-        items = [new RootItem("~", "home", 0, CsTools.Directory.GetHomeDir(), true, "user-home", null, DriveType.HOME),
+        RootItem[] items = [new RootItem("~", "home", 0, CsTools.Directory.GetHomeDir(), true, "user-home", null, DriveType.HOME),
             // TODO new RootItem("zzzfav", "Favoriten", null, FavoriteController.Name, true, "starred", null, DriveType.HOME),
             // TODO new RootItem("zzzext", "Zugriff auf externe Geräte", null, RemotesController.Name, true, "phone", null, DriveType.HOME),
             .. from drive in JsonSerializer.Deserialize<DrivesResult>(
@@ -48,6 +48,7 @@ class RootController : Controller
                 child.Fsuse?.Length > 0 ? int.Parse(child.Fsuse[..^1]) : null,
                 child.Rm) ];
         SetNewPath(Name, fromHistory);
+        this.items = items.ToDictionary(n => n.Name);
         return ([.. items.Select((n, i) => new Item(n.Name, $"iconfromname/{n.IconName}", [
             n.Description,
             n.mountPoint,
@@ -58,20 +59,20 @@ class RootController : Controller
         ], 0, items.Length, 0);
     }
 
-    public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(int pos)
+    public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item)
     {
-        var controller = pos == 0
-            ? new DirectoryController(Context)
+        var controller =
+            new DirectoryController(Context);
             // : pos == items.Length
             // ? (Controller)new FavoriteController(Context)
-            : new DirectoryController(Context);
+            // new DirectoryController(Context);
         var columns = controller.GetColumns();
-        return (controller, columns, pos < items.Length ? items[pos].mountPoint : "", Name);
+        return (controller, columns, items.TryGetValue(item, out var n) ? n.mountPoint : "", Name);
     }
 
-    public override string OnPosition(int pos) => items[pos].Name;
+    public override string OnPosition(string item) => item;
 
-    RootItem[] items = [];
+    Dictionary<string, RootItem> items = [];
 }
 
 record DrivesResult(Device[] Blockdevices);

@@ -24,3 +24,7 @@ export interface ItemsResult {
 export interface ProcessResult {
     itemsResult?: ItemsResult
 }
+
+export interface RequestItem {
+    name: string 
+}

@@ -1,6 +1,6 @@
 import 'virtual-table-component'
 import { VirtualTable } from 'virtual-table-component'
-import { ItemsResult, ProcessResult, getJsonRequest } from './requests'
+import { ItemsResult, ProcessResult, RequestItem, getJsonRequest } from './requests'
 import { Columns } from './Columns'
 import { Item, ItemMapItem } from './item'
 import { FileChanges } from './FileChanges'
@@ -60,11 +60,11 @@ export class FolderView {
         })
 
         this.tableView.addEventListener("position-changed", async evt => {
-            await this.jsonRequest<{}, ProcessResult>(`onposition/${this.getPosition(evt.detail.pos)}`, {})
+            await this.jsonRequest<RequestItem, ProcessResult>("onposition", { name: this.getItem(evt.detail.pos) })
         })
 
         this.tableView.addEventListener("process-selected", async evt => {
-            const res = await this.jsonRequest<{}, ProcessResult>(`process/${this.getPosition(evt.detail.pos)}`, {})
+            const res = await this.jsonRequest<RequestItem, ProcessResult>("process", { name: this.getItem(evt.detail.pos) })
             if (res.itemsResult) {
                 this.stopRestriction()
                 this.checkColumns(res.itemsResult.columns)
@@ -234,15 +234,8 @@ export class FolderView {
         localStorage.setItem(`columnWidths-${this.colId}`, JSON.stringify(cols))
     }
 
-    private getPosition(pos?: number) {
-        if (!pos)
-            pos = this.tableView.getPosition()
-        if (!this.unrestrictedItems)
-            return pos;
-        else {
-            const text = this.tableView.getItems()[pos].text
-            return this.unrestrictedItems.findIndex(n => n.text == text)
-        }
+    private getItem(pos: number) {
+        return this.tableView.getItems()[pos].text;
     }
 
     private stopRestriction() {
