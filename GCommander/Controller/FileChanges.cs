@@ -14,7 +14,7 @@ class FileChanges : IDisposable
     public void AddRenameItem(Item item, int oldPosition, int position, int selection)
         => changedItems.Writer.TryWrite(new() { Renamed = new(item, oldPosition, position, selection) });
 
-//  TODO   public void QueueMetadata(FileItem item, string path) => metaFileData.QueueMetadata(item, path);
+    public void QueueMetadata(FileItem item, string path) => metaFileData.QueueMetadata(item, path);
 
     public async Task<Change[]?> GetItemsAsync()
     {
@@ -38,7 +38,7 @@ class FileChanges : IDisposable
         return items.Count > 0 ? [.. items] : null;
     }
 
-    public FileChanges() {} // TODO  => metaFileData = new(this);
+    public FileChanges() => metaFileData = new(this);
 
     readonly Channel<Change> changedItems = Channel.CreateUnbounded<Change>(new UnboundedChannelOptions
     {
@@ -46,7 +46,7 @@ class FileChanges : IDisposable
         SingleWriter = true
     });
 
-// TODO    readonly MetaFileData metaFileData;
+    readonly MetaFileData metaFileData;
     readonly CancellationTokenSource cancellation = new();
 
     #region IDisposable
@@ -66,7 +66,7 @@ class FileChanges : IDisposable
             {
                 // Verwalteten Zustand (verwaltete Objekte) bereinigen
                 cancellation.Cancel();
-                // TODO metaFileData.Dispose();
+                metaFileData.Dispose();
             }
 
             // Nicht verwaltete Ressourcen (nicht verwaltete Objekte) freigeben und Finalizer überschreiben

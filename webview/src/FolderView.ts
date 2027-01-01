@@ -212,7 +212,7 @@ export class FolderView {
                     const item = this.itemsMap.get(n.item.text)?.item
                     if (item && n.item.exifValue)
                         item.exifValue = n.item.exifValue
-                    if (item && n.item.values.length == 3)
+                    if (item && n.item.values.length == 2)
                         item.values = n.item.values
                 } else if (n.deleted) {
                     if (!this.unrestrictedItems) {

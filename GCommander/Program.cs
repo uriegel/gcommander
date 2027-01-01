@@ -15,7 +15,6 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO directory changes
 // TODO root changes
 // TODO dark mode
 // TODO viewer

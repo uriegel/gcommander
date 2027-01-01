@@ -9,7 +9,18 @@ class DirectoryController : Controller
         ? dirController
         : new DirectoryController(context.SideEffect(_ => current?.Dispose()));
 
-    public DirectoryController(FolderContext context) : base(context) { }
+    public DirectoryController(FolderContext context) : base(context) 
+    {
+        watcher.Created += WatchCreated;
+        watcher.Deleted += WatchDeleted;
+        watcher.Changed += WatchChanged;
+        watcher.Renamed += WatchRenamed;
+        watcher.NotifyFilter = NotifyFilters.CreationTime
+                    | NotifyFilters.DirectoryName
+                    | NotifyFilters.FileName
+                    | NotifyFilters.LastWrite 
+                    | NotifyFilters.Size;
+    }    
 
     public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item)
     {
@@ -54,10 +65,11 @@ class DirectoryController : Controller
         extendedFileInfos?.Dispose();
         extendedFileInfos = new(changes, Context.CurrentPath, Context, items.Values.SelectFilterNull(n => n as FileItem));
         (viewItems, var oldPos) = MapViewItems(fromPath);
-        // var enableEvents = watcher.Path == "";
-        // watcher.Path = Context.CurrentPath;  
-        // if (enableEvents)
-        //     watcher.EnableRaisingEvents = true;
+        
+        var enableEvents = watcher.Path == "";
+        watcher.Path = Context.CurrentPath;  
+        if (enableEvents)
+            watcher.EnableRaisingEvents = true;
 
         return (MapItems(), oldPos, viewItems.Count(n => n is DirectoryItem), viewItems.Count(n => n is FileItem));    }
 
@@ -103,6 +115,149 @@ class DirectoryController : Controller
                 _ => throw new Exception("Unknown ItemBase")
             })];
 
+    void WatchCreated(object _, FileSystemEventArgs e)
+    {
+        Console.WriteLine($"Created: {e.Name}");
+        try
+        {
+            var isFile = File.Exists(e.FullPath);
+            var newItem = isFile 
+                ? (ItemBase)FileItem.Create(new FileInfo(e.FullPath)) 
+                : DirectoryItem.Create(new DirectoryInfo(e.FullPath));
+            items.TryAdd(newItem.Name, newItem);
+            (viewItems, _) = MapViewItems(null);
+            if (isFile)
+                Context.CurrentFileCount = Context.CurrentFileCount + 1;
+            else
+                Context.CurrentDirectoryCount = Context.CurrentDirectoryCount + 1;
+            var pos = viewItems.TakeWhile(n => n.Name != e.Name).Count();
+            
+            var selectedItem = Context.SelectedPath.SubstringAfterLast('\\');
+            var selpos = viewItems.TakeWhile(n => n.Name != selectedItem).Count();
+            if (selpos == viewItems.Length)
+                selpos = 0;
+
+            var item = isFile 
+                ? Item.Get((newItem as FileItem)!, Context.CurrentPath)
+                : Item.Get((newItem as DirectoryItem)!);
+            if (MainContext.Instance.ShowHiddenItems || !item.Hidden)
+            {
+                changes?.AddCreateItem(item, pos, selpos);
+
+                if (newItem is FileItem fileItem)
+                    changes?.QueueMetadata(fileItem, e.FullPath);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Could not create changed: {ex}");
+        }
+    }
+
+    void WatchDeleted(object _, FileSystemEventArgs e)
+    {
+        Console.WriteLine($"Deleted: {e.Name}");
+        try
+        {
+            var selectedItem = Context.SelectedPath.SubstringAfterLast('\\');
+            var pos = viewItems.TakeWhile(n => n.Name != selectedItem).Count();
+            if (pos == viewItems.Length)
+                pos = 0;
+            var delPos = viewItems.TakeWhile(n => n.Name != e.Name).Count();
+            var isFile = e.Name != null && items.TryGetValue(e.Name, out var val) && val is FileItem;
+            if (e.Name != null)
+                items.Remove(e.Name);
+            (viewItems, _) = MapViewItems(null);
+            if (isFile)
+                Context.CurrentFileCount = Context.CurrentFileCount - 1;
+            else
+                Context.CurrentDirectoryCount = Context.CurrentDirectoryCount - 1;
+            if (pos > delPos)
+                pos--;
+            changes?.AddDeletedItem(delPos, pos);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Could not delete changed: {ex}");
+        }
+    }
+
+    void WatchRenamed(object _, RenamedEventArgs e)
+    {
+        try
+        {
+            ItemBase? oldItem = null;
+            if ((e.OldName == null || items.TryGetValue(e.OldName, out oldItem)) == false)
+            {
+                WatchCreated(this, new FileSystemEventArgs(WatcherChangeTypes.Created, e.FullPath, e.Name));
+                return;
+            }
+            if (e.OldName == null || oldItem == null)
+                return;
+            var oldPos = Array.IndexOf(viewItems, oldItem);
+            var newItem = oldItem with { Name = e.Name ?? "" };
+
+            items.TryAdd(newItem.Name, newItem);
+            if (e.OldName != null)
+                items.Remove(e.OldName);
+
+            var selectedItem = Context.SelectedPath.SubstringAfterLast('\\');
+
+            (viewItems, _) = MapViewItems(null);
+
+            var selpos = viewItems.TakeWhile(n => n.Name != selectedItem).Count();
+            if (selpos == viewItems.Length)
+                selpos = 0;
+            var newPos = Array.IndexOf(viewItems, newItem);
+            
+            var item = oldItem is FileItem
+                ? Item.Get((newItem as FileItem)!, Context.CurrentPath)
+                : Item.Get((newItem as DirectoryItem)!);
+            changes?.AddRenameItem(item, oldPos, newPos, selpos);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Could not rename changed: {ex}");
+        }
+    }
+
+    void WatchChanged(object _, FileSystemEventArgs e)
+    {
+        Console.WriteLine($"Changed: {e.Name}");
+
+        if ((e.Name != null && items.TryGetValue(e.Name, out var item)) == false)
+            return;
+        if (item is DirectoryItem di)
+        {
+            var dirInfo = new DirectoryInfo(e.FullPath);
+            di.DateTime = dirInfo.LastWriteTime;
+            changes?.AddChangedItem(Item.Get(di));
+        }
+        else if (item is FileItem fi)
+        {
+            var fileInfo = new FileInfo(e.FullPath);
+            fi.DateTime = fileInfo.LastWriteTime;
+            try
+            {
+                fi.Size = fileInfo.Length;
+                Console.WriteLine($"Changed: {fileInfo.LastWriteTime} {fileInfo.Length}");
+                changes?.AddChangedItem(Item.Get(fi, Context.CurrentPath));
+
+                changes?.QueueMetadata(fi, e.FullPath);
+            }
+            catch (System.IO.FileNotFoundException fnfe) 
+            {
+                Console.WriteLine(fnfe);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+            }
+        }
+    }
+
+    readonly FileSystemWatcher watcher = new();
+
     Dictionary<string, ItemBase> items = null!;
     ItemBase[] viewItems = null!;
     int sortIndex;
@@ -120,7 +275,7 @@ class DirectoryController : Controller
             if (disposing)
             {
                 // Verwalteten Zustand (verwaltete Objekte) bereinigen
-                // watcher.Dispose();
+                watcher.Dispose();
             }
 
             // Nicht verwaltete Ressourcen (nicht verwaltete Objekte) freigeben und Finalizer überschreiben
