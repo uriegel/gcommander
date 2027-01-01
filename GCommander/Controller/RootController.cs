@@ -76,29 +76,16 @@ class RootController : Controller
     void StartMonitoring()
     {
         volumeMonitor = VolumeMonitor.Get();
-        volumeMonitor.OnDriveConnected(Refresh);
-        volumeMonitor.OnDriveDisconnected(Refresh);
-        volumeMonitor.OnMountAdded(Refresh);
-        volumeMonitor.OnMountRemoved(Refresh);
-        volumeMonitor.OnVolumeRemoved(Refresh);
+        volumeMonitor.OnDriveConnected(Reload);
+        volumeMonitor.OnDriveDisconnected(Reload);
+        volumeMonitor.OnMountAdded(Reload);
+        volumeMonitor.OnMountRemoved(Reload);
+        volumeMonitor.OnVolumeRemoved(Reload);
     }
 
-    async new void Refresh()
-    {
-        await locker.WaitAsync();
-        try
-        {
-            var items = await GetItemsAsync("", false, false);
-        }
-        finally
-        {
-            locker.Release();
-        }
-    }
+    async void Reload() => Context.Reload();
 
     Dictionary<string, RootItem> items = [];
-
-    readonly SemaphoreSlim locker = new(1, 1);
 
     VolumeMonitor? volumeMonitor;
 
