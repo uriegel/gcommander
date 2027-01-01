@@ -50,13 +50,16 @@ static class HttpServer
             //         .Add(PathRoute.New("/track").Request(GetTrack))
             )
             // .UseRange()
-            // .WebSocket("events-table-left", FolderView.Left.Context.Events)
-            // .WebSocket("events-table-right", FolderView.Right.Context.Events)
+            .WebSocket("/events-table-left", LeftEvents)
+            .WebSocket("/events-table-right", RightEvents)
             .Build();
 
     static async Task OnPostError(Exception e, IRequest request)
     {
     }
+
+    static void LeftEvents(IWebSocket s) => FolderView.Left.Context.InitEvents(s);
+    static void RightEvents(IWebSocket s) => FolderView.Right.Context.InitEvents(s);
 
     static async Task<bool> GetIconFromName(IRequest request)
     {

@@ -5,6 +5,7 @@ import { Columns } from './Columns'
 import { Item, ItemMapItem } from './item'
 import { FileChanges } from './FileChanges'
 import { delayAsync } from 'functional-extensions'
+import { Events, FOCUSINPUT } from './Events'
 
 export class FolderView {
     constructor(id: string) {
@@ -258,8 +259,15 @@ export class FolderView {
     }
 
     private initializeEvents(id: string) {
-        const ws = new WebSocket(`ws://localhost:8080/events${id}`)
-        ws.onmessage = evt => console.log("Web socket msg", evt.data, evt)
+        const ws = new WebSocket(`ws://localhost:8080/events-${id}`)
+        ws.onmessage = evt => {
+            const event = JSON.parse(evt.data) as Events
+            switch (event.msg) {
+                case FOCUSINPUT:
+                    this.pathInput.focus()
+                    break
+            }
+        }
     }
 
     private tableView: VirtualTable<Item>

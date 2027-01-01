@@ -103,7 +103,7 @@ class FolderContext : INotifyPropertyChanged
 
     public bool IsEditing { get; set; }
 
-    public void Events(IWebSocket s) => socket = s;
+    public void InitEvents(IWebSocket s) => socket = s;
 
     public void AddHistory(string path)
     {
@@ -127,7 +127,7 @@ class FolderContext : INotifyPropertyChanged
     public async void FocusInput()
     {
         if (socket!= null)
-            await socket.SendString("focusinput");
+            await socket.SendJson(Events.FocusInput());
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
