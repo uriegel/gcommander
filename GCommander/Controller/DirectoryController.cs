@@ -13,7 +13,9 @@ class DirectoryController : Controller
 
     public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item)
     {
-        return item != ".."
+        return item == "root" || item == ""
+            ? NewRootController()
+            : item != ".."
             ? (this, null, Context.CurrentPath.AppendPath(item), "")
             : new DirectoryInfo(Context.CurrentPath).Parent?.FullName is string newPath
             ? (this, null, newPath, Context.CurrentPath)

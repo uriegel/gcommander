@@ -67,7 +67,7 @@ class RootController : Controller
             // ? (Controller)new FavoriteController(Context)
             // new DirectoryController(Context);
         var columns = controller.GetColumns();
-        return (controller, columns, items.TryGetValue(item, out var n) ? n.mountPoint : "", Name);
+        return (controller, columns, items.TryGetValue(item, out var n) ? n.mountPoint : item, Name);
     }
 
     public override string OnPosition(string item) => item;
