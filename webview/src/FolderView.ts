@@ -36,14 +36,8 @@ export class FolderView {
                 tr.classList.add("isHidden")
             else
                 tr.classList.remove("isHidden")
-            if (item?.exifValue?.date) {
-
-
-                console.log("Komischerweise Exif", item)
+            if (item?.exifValue?.date) 
                 tr.classList.add("exif")
-
-
-            }
             else
                 tr.classList.remove("exif")
             if (item.selected)
@@ -131,6 +125,7 @@ export class FolderView {
             }
         })
 
+        this.initializeEvents(id);
         this.jsonRequest = getJsonRequest(id)
 
         this.init()
@@ -260,6 +255,11 @@ export class FolderView {
             this.unrestrictedItems = undefined
             this.restriction.classList.remove("show")
         }
+    }
+
+    private initializeEvents(id: string) {
+        const ws = new WebSocket(`ws://localhost:8080/events${id}`)
+        ws.onmessage = evt => console.log("Web socket msg", evt.data, evt)
     }
 
     private tableView: VirtualTable<Item>

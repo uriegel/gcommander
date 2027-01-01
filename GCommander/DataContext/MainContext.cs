@@ -4,6 +4,8 @@ class MainContext : INotifyPropertyChanged
 {
     public static MainContext Instance = new();
 
+    public FolderContext? FolderContext { get; private set; }
+
     public string? StatusBarText
     {
         get;
@@ -173,10 +175,10 @@ class MainContext : INotifyPropertyChanged
     {
         if (folderContext != null)
         {
-            if (this.folderContext != null)
-                this.folderContext.PropertyChanged -= FolderContextPropertyChanged;
-            this.folderContext = folderContext;
-            this.folderContext.PropertyChanged += FolderContextPropertyChanged;
+            if (FolderContext != null)
+                FolderContext.PropertyChanged -= FolderContextPropertyChanged;
+            FolderContext = folderContext;
+            FolderContext.PropertyChanged += FolderContextPropertyChanged;
             CurrentDirectoryCount = folderContext.CurrentDirectoryCount;
             CurrentFileCount = folderContext.CurrentFileCount;
             SelectedPath = folderContext.SelectedPath;
@@ -188,31 +190,29 @@ class MainContext : INotifyPropertyChanged
 
     void FolderContextPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (folderContext != null)
+        if (FolderContext != null)
             switch (e.PropertyName)
             {
                 case nameof(CurrentDirectoryCount):
-                    CurrentDirectoryCount = folderContext.CurrentDirectoryCount;
+                    CurrentDirectoryCount = FolderContext.CurrentDirectoryCount;
                     break;
                 case nameof(CurrentFileCount):
-                    CurrentFileCount = folderContext.CurrentFileCount;
+                    CurrentFileCount = FolderContext.CurrentFileCount;
                     break;
                 case nameof(SelectedPath):
-                    SelectedPath = folderContext.SelectedPath;
+                    SelectedPath = FolderContext.SelectedPath;
                     break;
                 case nameof(ExifData):
-                    ExifData = folderContext.ExifData;
+                    ExifData = FolderContext.ExifData;
                     break;
                 // case nameof(SelectedFiles):
                 //     SelectedFiles = folderContext.SelectedFiles;
                 //     break;
                 case nameof(BackgroundAction):
-                    BackgroundAction = folderContext.BackgroundAction;
+                    BackgroundAction = FolderContext.BackgroundAction;
                     break;
             }
     }
-
-    FolderContext? folderContext;
 
     void OnChanged(string name) => PropertyChanged?.Invoke(this, new(name));
 }

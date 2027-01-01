@@ -31,7 +31,7 @@ class MainWindow : ApplicationWindow
         actionBar.SetBindingToCss("info", nameof(MainContext.StatusChoice), s => (StatusChoice?)s == StatusChoice.BackgroundAction);
 
         AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
-        AddActions(new SimpleAction("focusinput", ShowDevTools, "<Shift>Tab"));
+        AddActions(new SimpleAction("focusinput", () => MainContext.Instance.FolderContext?.FocusInput(), "<Shift>Tab"));
         AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
 
         OnClose(async _ =>

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Gtk4DotNet;
+using WebServerLight;
 
 class FolderContext : INotifyPropertyChanged
 {
@@ -102,6 +103,8 @@ class FolderContext : INotifyPropertyChanged
 
     public bool IsEditing { get; set; }
 
+    public void Events(IWebSocket s) => socket = s;
+
     public void AddHistory(string path)
     {
         if (history.Count == 0 || history[^1] != path)
@@ -121,8 +124,15 @@ class FolderContext : INotifyPropertyChanged
 
     void OnChanged(string name) => PropertyChanged?.Invoke(this, new(name));
 
+    public async void FocusInput()
+    {
+        if (socket!= null)
+            await socket.SendString("focusinput");
+    }
+
     public event PropertyChangedEventHandler? PropertyChanged;
 
     readonly List<string> history = [];
     int historyPosition = -1;
+    IWebSocket? socket;
 }
