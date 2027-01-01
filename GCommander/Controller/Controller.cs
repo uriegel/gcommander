@@ -16,6 +16,7 @@ abstract class Controller : IDisposable
     public abstract Columns GetColumns();
     public abstract Task<(Item[] Items, int oldPos, int dirCount, int fileCount)> GetItemsAsync(
         string path, bool controllerChanged, bool fromHistory = false);
+    public virtual Item[]? Sort(int index, bool descending, bool subcolumn) => null;        
     public virtual (Item[]? Items, int dirs, int files) Refresh() => (null, 0, 0);
     public abstract string OnPosition(string item);
     public virtual bool Process(string item) => false;

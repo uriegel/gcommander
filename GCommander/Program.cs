@@ -15,8 +15,7 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO sorting from webview
-// TODO root changes
 // TODO directory changes
+// TODO root changes
 // TODO dark mode
 // TODO viewer

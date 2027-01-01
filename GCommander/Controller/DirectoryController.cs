@@ -61,6 +61,15 @@ class DirectoryController : Controller
 
         return (MapItems(), oldPos, viewItems.Count(n => n is DirectoryItem), viewItems.Count(n => n is FileItem));    }
 
+    public override Item[]? Sort(int index, bool descending, bool subcolumn)
+    {
+        sortIndex = index;
+        sortDescending = descending;
+        sortSubcolumn = subcolumn;
+        var (items, _, _) = Refresh();
+        return items;
+    }
+
     public override string OnPosition(string item)
         => Context.CurrentPath.AppendPath(item);
 

@@ -32,3 +32,9 @@ export interface RequestItem {
 export interface HistoryOption {
     forward: boolean 
 }
+
+export interface SortParams {
+    column: number
+    descending: boolean
+    subcolumn?: boolean
+}

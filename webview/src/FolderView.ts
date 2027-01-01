@@ -1,6 +1,6 @@
 import 'virtual-table-component'
-import { VirtualTable } from 'virtual-table-component'
-import { HistoryOption, ItemsResult, ProcessResult, RequestItem, getJsonRequest } from './requests'
+import { SortOptions, VirtualTable } from 'virtual-table-component'
+import { HistoryOption, ItemsResult, ProcessResult, RequestItem, SortParams, getJsonRequest } from './requests'
 import { Columns } from './Columns'
 import { Item, ItemMapItem } from './item'
 import { FileChanges } from './FileChanges'
@@ -12,6 +12,7 @@ export class FolderView {
         this.tableView = document.getElementById(id) as VirtualTable<Item>
         this.tableView.setStylesheet("css/tableview.css")
         this.tableView.setOnColumnWidthChange(cols => this.onColumnWidthChange(cols))
+        this.tableView.setOnSort(e => this.onSort(e))
         this.restriction = document.getElementById(`restriction-${id}`) as HTMLInputElement
         this.pathInput = document.getElementById(`pathinput-${id}`) as HTMLInputElement
 
@@ -181,6 +182,21 @@ export class FolderView {
 
     private createItemsMap(items: Item[]) {
         return new Map(items.map((item, idx) => [item.text, { item, idx }]))
+    }
+
+    private async onSort(e: SortOptions) {
+        this.stopRestriction()
+        var selection = this.getItem(this.tableView.getPosition())
+        const res = await this.jsonRequest<SortParams, ProcessResult>("sort", {
+            column: e.index,
+            descending: e.descending,
+            subcolumn: e.subColumn
+        })
+        if (res.itemsResult) {
+            this.setItems(res.itemsResult.items)
+            const pos = this.itemsMap.get(selection)?.idx || 0
+            this.tableView.setPosition(pos)
+        }
     }
 
     private async detectChanges() {

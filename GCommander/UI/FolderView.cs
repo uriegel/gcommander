@@ -101,7 +101,7 @@ class FolderView
                     }
                 case "history":
                     {
-                        var forward = await request.DeserializeAsync<HistoryOption>();    
+                        var forward = await request.DeserializeAsync<HistoryOption>();
                         var newPath = Context.GetHistory(forward?.Forward == true);
                         ItemsResult? itemsResult = null;
                         if (newPath != null)
@@ -115,6 +115,14 @@ class FolderView
                             itemsResult = items != null ? new ItemsResult(cols, items, newPos) : null;
                         }
                         await request.SendJsonAsync(itemsResult);
+                        return true;
+                    }
+                case "sort":
+                    {
+                        var param = await request.DeserializeAsync<SortParams>();
+                        var items = Controller.Sort(param!.Column, param.Descending, param.Subcolumn == true);
+                        var itemsResult = items != null ? new ItemsResult(null, items, 0) : null;
+                        await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
                         return true;
                     }
                 default:
