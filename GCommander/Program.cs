@@ -15,7 +15,8 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO path input
+// TODO path input show current path via event
+// TODO path input root not working
 // TODO selection
 // TODO refresh
 // TODO refresh when hidden

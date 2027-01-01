@@ -118,11 +118,22 @@ export class FolderView {
             }
         }) 
 
-        this.pathInput.addEventListener("keydown", evt => {
+        this.pathInput.addEventListener("keydown", async evt => {
             if (evt.key == "Tab") {
                 evt.preventDefault()
                 evt.stopPropagation()
                 this.tableView.focus()
+            }
+            else if (evt.key == "Enter") {
+                console.log("enter", this.pathInput.value)
+                const res = await this.jsonRequest<RequestItem, ProcessResult>("process", { name: this.pathInput.value })
+                if (res.itemsResult) {
+                    this.stopRestriction()
+                    this.checkColumns(res.itemsResult.columns)
+                    this.setItems(res.itemsResult.items)
+                    this.tableView.setPosition(res.itemsResult.pos)
+                    this.tableView.focus()
+                }
             }
         })
 
