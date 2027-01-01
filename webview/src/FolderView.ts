@@ -137,6 +137,8 @@ export class FolderView {
             }
         })
 
+        this.pathInput.addEventListener("focus", () => setTimeout(() => this.pathInput.select()))
+
         this.initializeEvents(id);
         this.jsonRequest = getJsonRequest(id)
 

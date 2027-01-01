@@ -15,7 +15,6 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO path input select all when focused
 // TODO path input root not working
 // TODO selection
 // TODO refresh
