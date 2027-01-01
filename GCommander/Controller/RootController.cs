@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using CsTools.Extensions;
+using Gtk4DotNet;
 using static CsTools.ProcessCmd;
 
 class RootController : Controller
@@ -13,7 +14,7 @@ class RootController : Controller
             ? rootController
             : new RootController(context.SideEffect(_ => current?.Dispose()));
 
-    public RootController(FolderContext context) : base(context) { }
+    public RootController(FolderContext context) : base(context) => StartMonitoring();
 
     public override Columns GetColumns()
         => new(GetColumnId(), false, [
@@ -72,7 +73,56 @@ class RootController : Controller
 
     public override string OnPosition(string item) => item;
 
+    void StartMonitoring()
+    {
+        volumeMonitor = VolumeMonitor.Get();
+        volumeMonitor.OnDriveConnected(Refresh);
+        volumeMonitor.OnDriveDisconnected(Refresh);
+        volumeMonitor.OnMountAdded(Refresh);
+        volumeMonitor.OnMountRemoved(Refresh);
+        volumeMonitor.OnVolumeRemoved(Refresh);
+    }
+
+    async new void Refresh()
+    {
+        await locker.WaitAsync();
+        try
+        {
+            var items = await GetItemsAsync("", false, false);
+        }
+        finally
+        {
+            locker.Release();
+        }
+    }
+
     Dictionary<string, RootItem> items = [];
+
+    readonly SemaphoreSlim locker = new(1, 1);
+
+    VolumeMonitor? volumeMonitor;
+
+    #region IDisposable
+
+    protected override void Dispose(bool disposing)
+    {
+        if (!disposed)
+        {
+            if (disposing)
+            {
+                volumeMonitor?.Dispose();
+            }
+
+            // Free unmanaged resources owned by DerivedClass
+
+            disposed = true;
+        }
+
+        base.Dispose(disposing);
+    }
+    bool disposed;
+
+    #endregion    
 }
 
 record DrivesResult(Device[] Blockdevices);
