@@ -1,6 +1,6 @@
 import 'virtual-table-component'
 import { VirtualTable } from 'virtual-table-component'
-import { ItemsResult, ProcessResult, RequestItem, getJsonRequest } from './requests'
+import { HistoryOption, ItemsResult, ProcessResult, RequestItem, getJsonRequest } from './requests'
 import { Columns } from './Columns'
 import { Item, ItemMapItem } from './item'
 import { FileChanges } from './FileChanges'
@@ -77,16 +77,14 @@ export class FolderView {
             await this.jsonRequest<{}, {}>("onfocus", {})
         )
 
-        this.tableView.addEventListener("keydown", evt => {
+        this.tableView.addEventListener("keydown", async evt => {
             if (evt.key == "Escape") 
                 this.stopRestriction()
             else if (evt.key == "Backspace") {
                 if (!this.unrestrictedItems) {
-                    // TODO History
-                    // const response = await fetch(`request/history?forward=${evt.shiftKey}`)
-                    // const itemsResult = await response.json()
-                    //this.checkColumns(itemsResult.columns)
-                    //this.setItems(itemsResult.items)
+                    const itemsResult = await this.jsonRequest<HistoryOption, ItemsResult>(`history`, { forward: evt.shiftKey })
+                    this.checkColumns(itemsResult.columns)
+                    this.setItems(itemsResult.items)
                 }
                 else {
                     this.restriction.value = this.restriction.value.slice(0, -1)

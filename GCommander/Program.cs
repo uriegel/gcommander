@@ -15,7 +15,6 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO History
 // TODO sorting from webview
 // TODO root changes
 // TODO directory changes

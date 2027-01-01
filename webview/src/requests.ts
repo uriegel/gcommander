@@ -28,3 +28,7 @@ export interface ProcessResult {
 export interface RequestItem {
     name: string 
 }
+
+export interface HistoryOption {
+    forward: boolean 
+}

@@ -81,6 +81,7 @@ class FolderView
                     }
                 case "reload":
                     {
+                        var _ = await request.DeserializeAsync<NoData>();
                         var (items, oldPos, dirCount, fileCount) = await Controller.GetItemsAsync(Context.CurrentPath, false);
                         Context.CurrentFileCount = fileCount;
                         Context.CurrentDirectoryCount = dirCount;
@@ -90,11 +91,30 @@ class FolderView
                     }
                 case "refresh":
                     {
+                        var _ = await request.DeserializeAsync<NoData>();
                         var (items, dirCount, fileCount) = Controller.Refresh();
                         Context.CurrentFileCount = fileCount;
                         Context.CurrentDirectoryCount = dirCount;
                         var itemsResult = new ItemsResult(null, items ?? [], 0);
                         await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
+                        return true;
+                    }
+                case "history":
+                    {
+                        var forward = await request.DeserializeAsync<HistoryOption>();    
+                        var newPath = Context.GetHistory(forward?.Forward == true);
+                        ItemsResult? itemsResult = null;
+                        if (newPath != null)
+                        {
+                            var oldController = Controller;
+                            Controller = Controller.GetFromPath(newPath, oldController, Context);
+                            var cols = Controller != oldController ? Controller.GetColumns() : null;
+                            var (items, newPos, dirs, files) = await Controller.GetItemsAsync(newPath, false, true);
+                            Context.CurrentFileCount = files;
+                            Context.CurrentDirectoryCount = dirs;
+                            itemsResult = items != null ? new ItemsResult(cols, items, newPos) : null;
+                        }
+                        await request.SendJsonAsync(itemsResult);
                         return true;
                     }
                 default:
