@@ -37,6 +37,7 @@ class MainWindow : ApplicationWindow
         AddActions(new SimpleAction("toggleselection", () => MainContext.Instance.FolderContext?.SelectAll(), "Insert"));
         AddActions(new SimpleAction("sel-all-above", () => MainContext.Instance.FolderContext?.SelectAllAbove(), "<Shift>Home"));
         AddActions(new SimpleAction("sel-all-beneath", () => MainContext.Instance.FolderContext?.SelectAllBeneath(), "<Shift>End"));
+        AddActions(new SimpleAction("reload", () => MainContext.Instance.FolderContext?.Reload(), "<Ctrl>R"));
         AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
 
         OnClose(async _ =>

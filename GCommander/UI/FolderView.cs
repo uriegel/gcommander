@@ -79,6 +79,15 @@ class FolderView
                             Context.SelectedPath = Controller.OnPosition(item.Name);
                         return await NoData(request, false);
                     }
+                case "reload":
+                    {
+                        var (items, oldPos, dirCount, fileCount) = await Controller.GetItemsAsync(Context.CurrentPath, false);
+                        Context.CurrentFileCount = fileCount;
+                        Context.CurrentDirectoryCount = dirCount;
+                        var itemsResult = new ItemsResult(null, items, oldPos);
+                        await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
+                        return true;
+                    }
                 default:
                     return await NoData(request, true);
             }

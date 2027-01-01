@@ -132,7 +132,7 @@
   <menu id="main-menu">
     <section>
       <item>
-        <attribute name="action">win.refresh</attribute>
+        <attribute name="action">win.reload</attribute>
         <attribute name="label">_Aktualisieren</attribute>
       </item>
       <item>

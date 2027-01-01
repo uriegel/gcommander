@@ -15,7 +15,6 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO refresh
 // TODO refresh when hidden
 // TODO History
 // TODO sorting from webview

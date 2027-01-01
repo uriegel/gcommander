@@ -12,4 +12,5 @@ export const CMD_SELECTALL = "selectall"
 export const CMD_SELECTNONE = "selectnone"
 export const CMD_SELECTALLABOVE = "selectallabove"
 export const CMD_SELECTALLBENEATH = "selectallbeneath"
+export const CMD_RELOAD = "reload"
 

@@ -5,7 +5,7 @@ import { Columns } from './Columns'
 import { Item, ItemMapItem } from './item'
 import { FileChanges } from './FileChanges'
 import { delayAsync } from 'functional-extensions'
-import { CMD, CMD_SELECTALL, CMD_SELECTALLABOVE, CMD_SELECTALLBENEATH, CMD_SELECTNONE, Events, FOCUSINPUT, PATHCHANGED } from './Events'
+import { CMD, CMD_RELOAD, CMD_SELECTALL, CMD_SELECTALLABOVE, CMD_SELECTALLBENEATH, CMD_SELECTNONE, Events, FOCUSINPUT, PATHCHANGED } from './Events'
 
 export class FolderView {
     constructor(id: string) {
@@ -295,7 +295,7 @@ export class FolderView {
         }
     }
 
-    private onCmd(cmd: string) {
+    private async onCmd(cmd: string) {
         switch (cmd) {
             case CMD_SELECTALL:
                 {
@@ -337,6 +337,18 @@ export class FolderView {
                             n.selected = i >= pos
                     })
                     this.tableView.refresh()
+                }
+                break
+            case CMD_RELOAD:
+                {
+                    var selection = this.getItem(this.tableView.getPosition())
+                    const res = await this.jsonRequest<{}, ProcessResult>("reload", {})
+                    if (res.itemsResult) {
+                        this.stopRestriction()
+                        this.setItems(res.itemsResult.items)
+                        const pos = this.itemsMap.get(selection)?.idx || 0
+                        this.tableView.setPosition(pos)
+                    }
                 }
                 break
         }
