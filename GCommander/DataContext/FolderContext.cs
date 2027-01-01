@@ -129,18 +129,21 @@ class FolderContext : INotifyPropertyChanged
 
     void OnChanged(string name) => PropertyChanged?.Invoke(this, new(name));
 
-    public async void FocusInput()
-    {
-        if (socket != null)
-            await socket.SendJson(Events.FocusInput());
-    }
+    public async void FocusInput() => SendJsonEvent(Events.FocusInput());
+    public async void SelectAll() => SendJsonEvent(Events.SendCommand("selectall"));
+    public async void SelectNone() => SendJsonEvent(Events.SendCommand("selectnone"));
+    public async void SelectAllAbove() => SendJsonEvent(Events.SendCommand("selectallabove"));
+    public async void SelectAllBeneath()  => SendJsonEvent(Events.SendCommand("selectallbeneath"));
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    async void PathChanged(string path)
+    void PathChanged(string path) => SendJsonEvent(Events.PathChanged(path));
+    
+
+    async void SendJsonEvent(Events evt)
     {
         if (socket != null)
-            await socket.SendJson(Events.PathChanged(path));
+            await socket.SendJson(evt);
     }
 
     readonly List<string> history = [];

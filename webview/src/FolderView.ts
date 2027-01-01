@@ -5,7 +5,7 @@ import { Columns } from './Columns'
 import { Item, ItemMapItem } from './item'
 import { FileChanges } from './FileChanges'
 import { delayAsync } from 'functional-extensions'
-import { Events, FOCUSINPUT, PATHCHANGED } from './Events'
+import { CMD, CMD_SELECTALL, CMD_SELECTALLABOVE, CMD_SELECTALLBENEATH, CMD_SELECTNONE, Events, FOCUSINPUT, PATHCHANGED } from './Events'
 
 export class FolderView {
     constructor(id: string) {
@@ -117,6 +117,19 @@ export class FolderView {
                 }
             }
         }) 
+
+        this.tableView.addEventListener("mousedown", evt => {
+            if (evt.ctrlKey) {
+                evt.preventDefault()
+                evt.stopPropagation()
+                const items = this.tableView.getItems()
+                const pos = this.tableView.getPosition()
+                const selItem = items[pos]
+                if (selItem.isSelectable)
+                    selItem.selected = !selItem.selected
+                this.tableView.refresh()
+            }
+        })
 
         this.pathInput.addEventListener("keydown", async evt => {
             if (evt.key == "Tab") {
@@ -275,7 +288,57 @@ export class FolderView {
                 case PATHCHANGED:
                     this.pathInput.value = event.path || ""
                     break
+                case CMD:
+                    this.onCmd(event.cmd!)
+                    break
             }
+        }
+    }
+
+    private onCmd(cmd: string) {
+        switch (cmd) {
+            case CMD_SELECTALL:
+                {
+                    const items = this.tableView.getItems()
+                    items.forEach(n => {
+                        if (n.isSelectable)
+                            n.selected = true
+                    })
+                    this.tableView.refresh()
+                }
+                break
+            case CMD_SELECTNONE:
+                {
+                    const items = this.tableView.getItems()
+                    items.forEach(n => {
+                        if (n.isSelectable)
+                            n.selected = false
+                    })
+                    this.tableView.refresh()
+                }
+                break
+            case CMD_SELECTALLABOVE:
+                {
+                    const items = this.tableView.getItems()
+                    const pos = this.tableView.getPosition()
+                    items.forEach((n, i) => {
+                        if (n.isSelectable)
+                            n.selected = i <= pos
+                    })
+                    this.tableView.refresh()
+                }
+                break
+            case CMD_SELECTALLBENEATH:
+                {
+                    const items = this.tableView.getItems()
+                    const pos = this.tableView.getPosition()
+                    items.forEach((n, i) => {
+                        if (n.isSelectable)
+                            n.selected = i >= pos
+                    })
+                    this.tableView.refresh()
+                }
+                break
         }
     }
 

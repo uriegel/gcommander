@@ -32,6 +32,11 @@ class MainWindow : ApplicationWindow
 
         AddActions(new SimpleAction("devtools", ShowDevTools, "<Ctrl><Shift>I"));
         AddActions(new SimpleAction("focusinput", () => MainContext.Instance.FolderContext?.FocusInput(), "<Shift>Tab"));
+        AddActions(new SimpleAction("selectall", () => MainContext.Instance.FolderContext?.SelectAll(), "KP_Add"));
+        AddActions(new SimpleAction("selectnone", () => MainContext.Instance.FolderContext?.SelectNone(), "KP_Subtract"));
+        AddActions(new SimpleAction("toggleselection", () => MainContext.Instance.FolderContext?.SelectAll(), "Insert"));
+        AddActions(new SimpleAction("sel-all-above", () => MainContext.Instance.FolderContext?.SelectAllAbove(), "<Shift>Home"));
+        AddActions(new SimpleAction("sel-all-beneath", () => MainContext.Instance.FolderContext?.SelectAllBeneath(), "<Shift>End"));
         AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
 
         OnClose(async _ =>
