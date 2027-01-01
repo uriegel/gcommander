@@ -6,6 +6,8 @@ class MainContext : INotifyPropertyChanged
     public static MainContext Instance = new();
 
     public FolderContext? FolderContext { get; private set; }
+    public FolderContext? FolderLeft { get; set; }
+    public FolderContext? FolderRight { get; set; }
 
     public string? StatusBarText
     {
@@ -81,6 +83,8 @@ class MainContext : INotifyPropertyChanged
             {
                 field = value;
                 OnChanged(nameof(ShowHiddenItems));
+                FolderLeft?.Refresh();
+                FolderRight?.Refresh();
             }
         }
     }

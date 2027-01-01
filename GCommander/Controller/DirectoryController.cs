@@ -68,6 +68,12 @@ class DirectoryController : Controller
         => await (changes?.GetItemsAsync()
             ?? Task.FromResult<Change[]?>(null));
 
+    public override (Item[] Items, int dirs, int files) Refresh()
+    {
+        (viewItems, _) = MapViewItems(null);
+        return (MapItems(), viewItems.Count(n => n is DirectoryItem), viewItems.Count(n => n is FileItem));
+    }
+
     (ItemBase[], int) MapViewItems(string? fromPath)
     {
         var filtered = items.Values

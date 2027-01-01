@@ -135,6 +135,7 @@ class FolderContext : INotifyPropertyChanged
     public async void SelectAllAbove() => SendJsonEvent(Events.SendCommand("selectallabove"));
     public async void SelectAllBeneath() => SendJsonEvent(Events.SendCommand("selectallbeneath"));
     public async void Reload() => SendJsonEvent(Events.SendCommand("reload"));
+    public async void Refresh() => SendJsonEvent(Events.SendCommand("refresh"));
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

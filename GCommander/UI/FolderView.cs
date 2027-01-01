@@ -88,6 +88,15 @@ class FolderView
                         await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
                         return true;
                     }
+                case "refresh":
+                    {
+                        var (items, dirCount, fileCount) = Controller.Refresh();
+                        Context.CurrentFileCount = fileCount;
+                        Context.CurrentDirectoryCount = dirCount;
+                        var itemsResult = new ItemsResult(null, items ?? [], 0);
+                        await request.SendJsonAsync(new ProcessResult(ItemsResult: itemsResult));
+                        return true;
+                    }
                 default:
                     return await NoData(request, true);
             }

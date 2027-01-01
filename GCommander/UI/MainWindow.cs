@@ -21,6 +21,8 @@ class MainWindow : ApplicationWindow
         view.GrabFocus();
 
         DataContext = MainContext.Instance;
+        MainContext.Instance.FolderLeft = leftFolder.Context;
+        MainContext.Instance.FolderRight = rightFolder.Context;
         MainContext.Instance.ChangeFolderContext(leftFolder.Context);
         statusText.Binding("label", nameof(MainContext.SelectedPath));
         statusText.Binding("visible", nameof(MainContext.StatusChoice), BindingFlags.Default, s => (StatusChoice?)s == StatusChoice.Status);
