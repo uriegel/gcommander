@@ -19,6 +19,7 @@ class FolderContext : INotifyPropertyChanged
                 field = value;
                 Application.Settings.SetString($"path-{Id}".ToLowerInvariant(), value);
                 OnChanged(nameof(CurrentPath));
+                PathChanged(value);
             }
         }
     } = string.Empty;
@@ -103,7 +104,11 @@ class FolderContext : INotifyPropertyChanged
 
     public bool IsEditing { get; set; }
 
-    public void InitEvents(IWebSocket s) => socket = s;
+    public void InitEvents(IWebSocket s)
+    {
+        socket = s;
+        PathChanged(CurrentPath);
+    } 
 
     public void AddHistory(string path)
     {
@@ -126,11 +131,17 @@ class FolderContext : INotifyPropertyChanged
 
     public async void FocusInput()
     {
-        if (socket!= null)
+        if (socket != null)
             await socket.SendJson(Events.FocusInput());
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    async void PathChanged(string path)
+    {
+        if (socket != null)
+            await socket.SendJson(Events.PathChanged(path));
+    }
 
     readonly List<string> history = [];
     int historyPosition = -1;

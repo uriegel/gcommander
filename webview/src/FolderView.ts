@@ -5,7 +5,7 @@ import { Columns } from './Columns'
 import { Item, ItemMapItem } from './item'
 import { FileChanges } from './FileChanges'
 import { delayAsync } from 'functional-extensions'
-import { Events, FOCUSINPUT } from './Events'
+import { Events, FOCUSINPUT, PATHCHANGED } from './Events'
 
 export class FolderView {
     constructor(id: string) {
@@ -269,6 +269,9 @@ export class FolderView {
             switch (event.msg) {
                 case FOCUSINPUT:
                     this.pathInput.focus()
+                    break
+                case PATHCHANGED:
+                    this.pathInput.value = event.path || ""
                     break
             }
         }
