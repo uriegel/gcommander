@@ -20,8 +20,7 @@ abstract class Controller : IDisposable
     public virtual (Item[]? Items, int dirs, int files) Refresh() => (null, 0, 0);
     public abstract string OnPosition(string item);
     public virtual bool Process(string item) => false;
-    public abstract (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item);
-
+    public abstract Task<(Controller Controller, Columns? Columns, string Path, string OldPath)> CheckPathAsync(string item);
     public virtual Task<Change[]?> GetItemChangesAsync() => Task.FromResult<Change[]?>(null);
 
     protected Controller(FolderContext context) => Context = context;

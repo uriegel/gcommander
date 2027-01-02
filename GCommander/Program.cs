@@ -15,6 +15,12 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO root: mount drive
-// TODO dark mode
 // TODO viewer
+// TODO process item
+// TODO open with
+// TODO dark mode
+// TODO Favorites
+// TODO Remotes
+// TODO File operations
+// TODO Extended rename
+// TODO DirectoryController: mount drive if necessary

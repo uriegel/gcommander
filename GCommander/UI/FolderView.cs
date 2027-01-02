@@ -58,7 +58,7 @@ class FolderView
                             return await NoData(request, false);
                         else
                         {
-                            var (controller, cols, newPath, _) = Controller.CheckPath(item.Name);
+                            var (controller, cols, newPath, _) = await Controller.CheckPathAsync(item.Name);
                             var (items, oldPos, dirCount, fileCount) = await controller.GetItemsAsync(newPath, controller != Controller);
                             if (Controller != controller)
                             {

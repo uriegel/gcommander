@@ -22,7 +22,7 @@ class DirectoryController : Controller
                     | NotifyFilters.Size;
     }    
 
-    public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item)
+    public override async Task<(Controller Controller, Columns? Columns, string Path, string OldPath)> CheckPathAsync(string item)
     {
         return item == "root" || item == ""
             ? NewRootController()

@@ -2,7 +2,7 @@ record RootItem(
     string Name,
     string Description,
     long Size,
-    string mountPoint,
+    string MountPoint,
     bool IsMounted,
     string IconName,
     string? Uuid = null,

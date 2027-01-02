@@ -52,7 +52,7 @@ class RootController : Controller
         this.items = items.ToDictionary(n => n.Name);
         return ([.. items.Select((n, i) => new Item(n.Name, $"iconfromname/{n.IconName}", [
             n.Description,
-            n.mountPoint,
+            n.MountPoint,
             n.Use.HasValue ? $"{n.Use.Value}%" : "",
             n.Size.FormatSize().EmptyWhen0()
           ], null, !n.IsMounted)),
@@ -60,15 +60,22 @@ class RootController : Controller
         ], 0, items.Length, 0);
     }
 
-    public override (Controller Controller, Columns? Columns, string Path, string OldPath) CheckPath(string item)
+    public override async Task<(Controller Controller, Columns? Columns, string Path, string OldPath)> CheckPathAsync(string item)
     {
+        var rootItem = items.TryGetValue(item, out var n) ? n : null;
+        var path = rootItem == null
+            ? ""
+            : rootItem.MountPoint == ""
+            ? await Mount(rootItem.Name)
+            : rootItem.MountPoint;
+
         var controller =
             new DirectoryController(Context);
         // : pos == items.Length
         // ? (Controller)new FavoriteController(Context)
         // new DirectoryController(Context);
         var columns = controller.GetColumns();
-        return (controller, columns, items.TryGetValue(item, out var n) ? n.mountPoint : item, Name);
+        return (controller, columns, path, Name);
     }
 
     public override string OnPosition(string item) => item;
@@ -81,6 +88,23 @@ class RootController : Controller
         volumeMonitor.OnMountAdded(Reload);
         volumeMonitor.OnMountRemoved(Reload);
         volumeMonitor.OnVolumeRemoved(Reload);
+    }
+
+    static async Task<string> Mount(string device)
+    {
+        try
+        {
+            var output = await RunAsync("udisksctl", $"mount -b /dev/{device}");
+            return output.SubstringAfter(" at ").Trim();
+        }
+        catch (Exception)
+        {
+            throw;
+            // if (e.Message.Contains("already mounted"))
+            //     throw new AlreadyMountedException();
+            // else
+            //     throw new MountException(e.Message);
+        }
     }
 
     async void Reload() => Context.Reload();
