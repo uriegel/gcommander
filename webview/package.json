@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "functional-extensions": "^2.8.1",
-    "grid-splitter": "^2.0.0",
+    "grid-splitter": "^2.1.2",
     "virtual-table-component": "^4.0.0"
   }
 }

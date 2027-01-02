@@ -1,3 +1,8 @@
+:root .theme {
+    --gridsplitter-grip-width: 1px;
+    --gridsplitter-grip-padding: 3px;
+}
+
 body {
     font-family: 'Ubuntu Sans', sans-serif;
     color: rgb(35, 35, 35);

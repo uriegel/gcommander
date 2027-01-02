@@ -1,32 +1,36 @@
 <!DOCTYPE html>
 
-<html lang="de" >
+<html lang="de">
+
 <head>
     <title>Test Website</title>
     <link rel="stylesheet" href="css/styles.css">
     <meta charset="utf-8">
 </head>
 
-<body>
-    <grid-splitter id="splitter" orientation="HORIZONTAL">
-        <div id="first" slot="first">
-            <div class="folderview">
-                <input id="pathinput-table-left" class="pathinput"/>
-                <div>
-                    <virtual-table id="table-left"></virtual-table>
+<body class="theme">
+    <grid-splitter id="splitter" orientation="vertical" secondinvisible="true">
+        <grid-splitter id="splitter" orientation="horizontal" slot="first">
+            <div id="first" slot="first">
+                <div class="folderview">
+                    <input id="pathinput-table-left" class="pathinput" />
+                    <div>
+                        <virtual-table id="table-left"></virtual-table>
+                    </div>
+                    <input id="restriction-table-left" readOnly />
                 </div>
-                <input id="restriction-table-left" readOnly />
             </div>
-        </div>
-        <div id="second" slot="second">
-            <div class="folderview">
-                <input id="pathinput-table-right" class="pathinput"/>
-                <div>
-                    <virtual-table id="table-right"></virtual-table>    
+            <div id="second" slot="second">
+                <div class="folderview">
+                    <input id="pathinput-table-right" class="pathinput" />
+                    <div>
+                        <virtual-table id="table-right"></virtual-table>
+                    </div>
+                    <input id="restriction-table-right" readOnly />
                 </div>
-                <input id="restriction-table-right" readOnly />
             </div>
-        </div>
+        </grid-splitter>
+        <div id="second" slot="second"></div>
     </grid-splitter>
 
     <template id="item">
@@ -38,8 +42,9 @@
                 <span id="text"></span>
             </td>
         </tr>
-    </template>    
-    
+    </template>
+
     <script type="module" src="scripts/index.js"></script>
 </body>
+
 </html>
