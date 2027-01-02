@@ -50,7 +50,7 @@ static class HttpServer
                     .Add(PathRoute.New("/file").Request(GetFile))
             //         .Add(PathRoute.New("/track").Request(GetTrack))
             )
-            // .UseRange()
+            .UseRange()
             .WebSocket("/events-table-left", LeftEvents)
             .WebSocket("/events-table-right", RightEvents)
             .WebSocket("/mainevents", MainEvents)
