@@ -1,3 +1,4 @@
+using CsTools.Extensions;
 using Gtk4DotNet.Extensions;
 using WebServerLight;
 using WebServerLight.Routing;
@@ -46,7 +47,7 @@ static class HttpServer
                 .New(Method.Get)
                     .Add(PathRoute.New("/iconfromname").Request(GetIconFromName))
                     .Add(PathRoute.New("/iconfromext").Request(GetIconFromExtension))
-            //         .Add(PathRoute.New("/file").Request(GetFile))
+                    .Add(PathRoute.New("/file").Request(GetFile))
             //         .Add(PathRoute.New("/track").Request(GetTrack))
             )
             // .UseRange()
@@ -84,6 +85,19 @@ static class HttpServer
         await request.SendAsync(payload, payload.IsSvg() ? "image/svg+xml" : "image/png", StartTime);
         return true;
     }
+
+    public static async Task<bool> GetFile(IRequest request)
+    {
+        var subPath = request.SubPath;
+        if (subPath == null)
+            return false;
+        using var stream = File.OpenRead(GetFilePath(subPath));
+
+        await request.SendAsync(stream, stream.Length, subPath?.GetFileExtension()?.ToMimeType() ?? "text/plain");
+        return true;
+    }
+
+    static string GetFilePath(string path) => $"/{path}";
 
     static DateTime StartTime { get; } = DateTime.Now;
 }

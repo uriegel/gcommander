@@ -15,7 +15,11 @@ app.OnActivate += () =>
 app.Run();
 server.Stop();
 
-// TODO viewer
+// TODO viewer: mp4
+// TODO viewer: pdf
+// TODO viewer: tracks
+// TODO viewer: location
+// TODO VolumeMonitor has to be disposed when closed
 // TODO process item
 // TODO open with
 // TODO dark mode
@@ -24,3 +28,5 @@ server.Stop();
 // TODO File operations
 // TODO Extended rename
 // TODO DirectoryController: mount drive if necessary
+
+// TODO error: change controller and get items has to be locked (get item "name": when root controller => change to directoryController -> exception)

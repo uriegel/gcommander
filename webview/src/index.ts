@@ -1,12 +1,14 @@
 import 'grid-splitter'
+import './viewers/Viewer'
 import { FolderView } from './FolderView.js'
 import { Events, PREVIEW, SELECTEDPATH } from './Events.js'
 import { GridSplitter } from 'grid-splitter'
+import { Viewer } from './viewers/Viewer'
 
 const folderLeft = new FolderView("table-left")
 const folderRight = new FolderView("table-right")
 const previewSplitter = document.getElementById('preview-splitter')! as GridSplitter
-const viewer = document.getElementById('viewer')! as HTMLDivElement
+const viewer = document.getElementById('viewer')! as Viewer
 folderLeft.focus()
 document.addEventListener("keydown", evt => onKeyDown(evt))
 initializeEvents()
@@ -31,7 +33,7 @@ function initializeEvents() {
                 previewSplitter.secondInvisible = event.show != true
                 break
             case SELECTEDPATH:
-                viewer.textContent = event.path ?? ""
+                viewer.path = event.path ?? ""
                 break
         }
     }
