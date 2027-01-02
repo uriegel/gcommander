@@ -9,6 +9,7 @@ export const FOCUSINPUT = "focusinput"
 export const PATHCHANGED = "pathchanged"
 export const CMD = "cmd"
 export const PREVIEW = "preview"
+export const SELECTEDPATH = "selectedpath"
 
 export const CMD_SELECTALL = "selectall"
 export const CMD_SELECTNONE = "selectnone"

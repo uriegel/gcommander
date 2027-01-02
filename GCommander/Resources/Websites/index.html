@@ -10,8 +10,8 @@
 
 <body class="theme">
     <grid-splitter id="preview-splitter" orientation="vertical" secondinvisible="true">
-        <grid-splitter id="splitter" orientation="horizontal" slot="first">
-            <div id="first" slot="first">
+        <grid-splitter class="splitter-pane" orientation="horizontal" slot="first">
+            <div class="splitter-pane" slot="first">
                 <div class="folderview">
                     <input id="pathinput-table-left" class="pathinput" />
                     <div>
@@ -20,7 +20,7 @@
                     <input id="restriction-table-left" readOnly />
                 </div>
             </div>
-            <div id="second" slot="second">
+            <div class="splitter-pane" slot="second">
                 <div class="folderview">
                     <input id="pathinput-table-right" class="pathinput" />
                     <div>
@@ -30,7 +30,7 @@
                 </div>
             </div>
         </grid-splitter>
-        <div id="second" slot="second"></div>
+        <div id="viewer" class="splitter-pane" slot="second"></div>
     </grid-splitter>
 
     <template id="item">

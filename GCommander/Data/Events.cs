@@ -10,4 +10,5 @@ record Events
     public static Events PathChanged(string path) => new("pathchanged", Path: path);
     public static Events SendCommand(string cmd) => new("cmd", Cmd: cmd);
     public static Events SendPreview(bool show) => new("preview", Show: show);
+    public static Events SendSelectedPath(string path) => new("selectedpath", Path: path);
 };

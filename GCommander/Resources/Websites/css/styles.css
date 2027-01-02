@@ -36,12 +36,7 @@ body {
     flex-grow: 1;
 }
 
-#first {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-#second {
+.splitter-pane {
     position: relative;
     width: 100%;
     height: 100%;

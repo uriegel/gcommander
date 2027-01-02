@@ -32,6 +32,8 @@ class MainContext : INotifyPropertyChanged
             {
                 field = value;
                 OnChanged(nameof(SelectedPath));
+                if (ShowPreview)
+                    SendSelectedPath(value ?? "");
             }
         }
     }
@@ -100,6 +102,8 @@ class MainContext : INotifyPropertyChanged
                 field = value;
                 OnChanged(nameof(ShowPreview));
                 SendPreview(value);
+                if (value)
+                    SendSelectedPath(SelectedPath ?? "");
             }
         }
     }
@@ -236,6 +240,7 @@ class MainContext : INotifyPropertyChanged
     }
 
     void SendPreview(bool show) => SendJsonEvent(Events.SendPreview(show));
+    void SendSelectedPath(string path) => SendJsonEvent(Events.SendSelectedPath(path));
 
     async void SendJsonEvent(Events evt)
     {
