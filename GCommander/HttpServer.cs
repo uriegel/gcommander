@@ -52,12 +52,14 @@ static class HttpServer
             // .UseRange()
             .WebSocket("/events-table-left", LeftEvents)
             .WebSocket("/events-table-right", RightEvents)
+            .WebSocket("/mainevents", MainEvents)
             .Build();
 
     static async Task OnPostError(Exception e, IRequest request)
     {
     }
 
+    static void MainEvents(IWebSocket s) => MainContext.Instance.InitEvents(s);
     static void LeftEvents(IWebSocket s) => FolderView.Left.Context.InitEvents(s);
     static void RightEvents(IWebSocket s) => FolderView.Right.Context.InitEvents(s);
 

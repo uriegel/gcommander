@@ -2,11 +2,13 @@ export type Events = {
     msg: string
     path?: string
     cmd?: string
+    show?: boolean
 }
 
 export const FOCUSINPUT = "focusinput"
 export const PATHCHANGED = "pathchanged"
 export const CMD = "cmd"
+export const PREVIEW = "preview"
 
 export const CMD_SELECTALL = "selectall"
 export const CMD_SELECTNONE = "selectnone"

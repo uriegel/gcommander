@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Gtk4DotNet;
+using WebServerLight;
 
 class MainContext : INotifyPropertyChanged
 {
@@ -89,6 +90,20 @@ class MainContext : INotifyPropertyChanged
         }
     }
 
+    public bool ShowPreview
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                OnChanged(nameof(ShowPreview));
+                SendPreview(value);
+            }
+        }
+    }
+    
     public string ErrorText
     {
         get;
@@ -180,8 +195,7 @@ class MainContext : INotifyPropertyChanged
     {
         if (folderContext != null)
         {
-            if (FolderContext != null)
-                FolderContext.PropertyChanged -= FolderContextPropertyChanged;
+            FolderContext?.PropertyChanged -= FolderContextPropertyChanged;
             FolderContext = folderContext;
             FolderContext.PropertyChanged += FolderContextPropertyChanged;
             CurrentDirectoryCount = folderContext.CurrentDirectoryCount;
@@ -189,9 +203,11 @@ class MainContext : INotifyPropertyChanged
             SelectedPath = folderContext.SelectedPath;
             ExifData = folderContext.ExifData;
             BackgroundAction = folderContext.BackgroundAction;
-            // SelectedFiles = folderContext.SelectedFiles;
+            // TODO SelectedFiles = folderContext.SelectedFiles;
         }
     }
+
+    public void InitEvents(IWebSocket s) => socket = s;
 
     void FolderContextPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -219,8 +235,18 @@ class MainContext : INotifyPropertyChanged
             }
     }
 
-    void OnChanged(string name) 
+    void SendPreview(bool show) => SendJsonEvent(Events.SendPreview(show));
+
+    async void SendJsonEvent(Events evt)
+    {
+        if (socket != null)
+            await socket.SendJson(evt);
+    }
+
+    void OnChanged(string name)
         => Gtk.BeginInvoke(200, () => PropertyChanged?.Invoke(this, new(name)));
+
+    IWebSocket? socket;
 }
 
 enum PreviewMode

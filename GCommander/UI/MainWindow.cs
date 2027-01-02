@@ -41,6 +41,7 @@ class MainWindow : ApplicationWindow
         AddActions(new SimpleAction("sel-all-beneath", () => MainContext.Instance.FolderContext?.SelectAllBeneath(), "<Shift>End"));
         AddActions(new SimpleAction("reload", () => MainContext.Instance.FolderContext?.Reload(), "<Ctrl>R"));
         AddActions(new BoolAction("showhidden", false, sh => MainContext.Instance.ShowHiddenItems = sh, "<Ctrl>H"));
+        AddActions(new BoolAction("fileview", false, sh => MainContext.Instance.ShowPreview = sh, "F3"));
 
         OnClose(async _ =>
         {
